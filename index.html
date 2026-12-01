@@ -1,0 +1,2650 @@
+<!doctype html><html lang="zh-HK"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-I0WmuZjYxlTd6kE31LN/f2Kawl9qizsZMyfQicvbI0c=' 'self'; script-src-attr 'none'; style-src 'sha256-xIRro3vf4YnyYUv/tra74E6D/p4Kucw8dMNMyD7F804='; style-src-attr 'none'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; media-src blob:; img-src 'self'; worker-src 'none'"><link rel="icon" type="image/svg+xml" href="./logo.svg"><title>未命名工程｜聆聽錄音製作助手 V4.0</title><style> *{box-sizing:border-box}body{margin:0;background:#eef3f7;color:#20364a;font:15px system-ui}main{max-width:1400px;margin:auto;padding:24px}section{background:white;border:1px solid #d4e0e8;border-radius:12px;padding:18px;margin:14px 0}button,input,select{font:inherit;padding:8px;border:1px solid #b8c9d6;border-radius:6px;background:white;color:inherit}button{cursor:pointer}button:hover{background:#e1eff9}button:disabled{opacity:.4}button.primary{background:#245e85;color:white}h1,h2{margin:0 0 12px}small{color:#63788b}.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.scroll{overflow-x:auto;background:#edf3f7;border-radius:8px;padding:10px 0}#track{position:relative;height:145px;min-width:100%;}#ruler{height:28px;position:relative;border-bottom:1px solid #aabcca}.tick{position:absolute;font-size:11px;border-left:1px solid #9aafbf;padding-left:3px;height:24px}.clip{position:absolute;top:34px;height:103px;background:#d7e9fa;border:1px solid #78a7ce;border-radius:5px;overflow:hidden;cursor:grab}.clip.silent{background:#e6e8eb;border-color:#a6aeb6}.clip.sel{outline:3px solid #e29a37;z-index:2}.clip span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:4px;font-size:12px}.clip canvas{width:100%;height:62px;display:block}.head{position:absolute;top:0;bottom:0;width:2px;background:#d34b36;pointer-events:none;z-index:5}audio{width:100%;margin-top:12px}label{display:inline-flex;align-items:center;gap:6px}input[type=number]{width:95px}#status{white-space:pre-wrap}#drop{border:2px dashed #a7bdce;padding:12px;border-radius:8px}#inspector{display:flex;gap:12px;flex-wrap:wrap;align-items:center}#projectState{font-weight:650;margin:0 0 12px}#play{min-width:5em}#peak{color:#8b350b;font-weight:650}#insertion{position:absolute;top:28px;bottom:0;border-left:3px solid #11695c;pointer-events:none;z-index:7}.trim-handle{position:absolute;z-index:3;top:24px;bottom:0;width:min(10px,43%);padding:0;border:0;border-radius:0;background:rgba(35,89,133,.25);cursor:ew-resize;touch-action:none}.trim-handle:hover,.trim-handle:focus-visible{background:#245e85}.trim-handle.start{left:0}.trim-handle.end{right:0}.clip canvas{pointer-events:none}.clip span{pointer-events:none}.clip.sel{outline-offset:-2px}#quickSilence{margin-top:8px}#trimReadout{min-height:1.4em;margin:4px 0}#peak:empty{display:none}#shortcutHelp{max-width:min(560px,94vw);max-height:90vh;overflow:auto;padding:20px;border:1px solid #b8c9d6;border-radius:12px;color:#20364a}#shortcutHelp::backdrop{background:#20364a66}#shortcutHelp table{width:100%;border-collapse:collapse;margin-bottom:12px}#shortcutHelp th,#shortcutHelp td{text-align:left;padding:6px;border-bottom:1px solid #d4e0e8}#shortcutHelp kbd{display:inline-block;white-space:nowrap;background:#eef3f7;border:1px solid #b8c9d6;border-radius:4px;padding:2px 5px}#clipMenu{position:fixed;z-index:12;background:white;border:1px solid #b8c9d6;border-radius:8px;box-shadow:0 4px 16px #20364a30;min-width:min(245px,calc(100vw - 12px));max-width:calc(100vw - 12px);max-height:calc(100vh - 12px);overflow:auto;padding:4px}#clipMenu button{display:flex;align-items:center;text-align:left;gap:8px;width:100%;border:0;background:white}#clipMenu button:hover,#clipMenu button:focus-visible{background:#e1eff9}#clipMenu button span:last-child{margin-left:auto;color:#546c7f;font-size:12px}#clipMenu hr{border:0;border-top:1px solid #d4e0e8;margin:3px 0}#clipMenu .danger{color:#9b3027}#projectHeader{display:flex;align-items:center;gap:8px;min-width:0;margin-bottom:10px;flex-wrap:wrap}#projectName{flex:0 1 auto;min-width:0;max-width:min(65%,38rem);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:1.1em}#projectState{margin:0;font-size:.9em}#projectState[data-dirty="true"]{color:#8b350b}#exportNames{overflow-wrap:anywhere;margin:.5rem 0}.project-dialog{width:min(28rem,calc(100% - 2rem));max-width:none;border:1px solid #b8c9d6;border-radius:10px;color:#20364a;padding:20px}.project-dialog::backdrop{background:#20364a66}.project-dialog label{display:grid;gap:6px}.project-dialog input{width:100%}.project-dialog .bar{justify-content:flex-end;margin-top:16px}.timeline-gap{position:absolute;top:34px;height:103px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;color:#425b6b;background:repeating-linear-gradient(135deg,#e8eff4,#e8eff4 7px,#f6f9fb 7px,#f6f9fb 14px);pointer-events:none;font-size:.8rem}
+#insertion{height:103px;top:34px;bottom:auto;border:2px dashed #11695c;border-radius:5px;background:#d8f0e7aa}
+#insertion.invalid,.clip.invalid{border:2px dashed #9b3027;background:#f8dedb}
+.clip.moving{opacity:.55}.clip{user-select:none}.clip .trim-handle{width:min(8px,18%);top:auto;bottom:4px;height:32px}#insertShift{overflow:visible}#insertShift .predicted{position:absolute;top:4px;height:91px;border:2px dashed #11695c;background:#ffffff35}.clip{touch-action:pan-y}
+.head-grip{position:absolute;top:0;left:-6px;width:14px;height:14px;background:#d34b36;clip-path:polygon(0 0,100% 0,100% 48%,50% 100%,0 48%);pointer-events:auto;cursor:ew-resize;touch-action:none}
+#tail{width:8rem}#trimReadout[data-invalid="true"]{color:#9b3027}
+#saveFileName,#confirmationFileName{overflow-wrap:anywhere}#downloadPicker{min-width:0;width:100%}#downloadPickerLabel[hidden]{display:none}#endSession{margin-inline-start:8px;border-color:#a66f67;color:#783d35}#sessionWait{margin-top:8px}#sessionWait[hidden],#unsavedDetail[hidden],#endAfterDownload[hidden]{display:none}#capacityPanel{margin-top:9px}#capacityPanel summary{cursor:pointer}#capacityState[data-level="warning"]{color:#8a520f}#capacityState[data-level="full"]{color:#902b22}#capacityDetails p{margin:.4em 0}#insertDialog{max-height:90vh;overflow:auto}#insertOrder{max-height:12em;overflow:auto;overflow-wrap:anywhere}#insertErrors,#insertSummary{white-space:pre-wrap;overflow-wrap:anywhere}.timeline-controls{margin:6px 0}.timeline-controls input{width:9em}.timeline-controls label[hidden]{display:none}.tick-end{transform:translateX(-100%);border-left:0;border-right:1px solid #9aafbf;padding-right:3px}.scroll{overflow-x:scroll}
+#insertion.insert-line{top:0;height:137px;border:0;border-radius:0;background:#11695c;box-shadow:0 0 0 1px white;z-index:9}#insertShift{position:absolute;top:34px;height:103px;background:#11695c20;border-block:2px solid #11695c;pointer-events:none;z-index:6}#dragModeHint{max-width:34em}
+#selectionBox{position:absolute;pointer-events:none;z-index:10;border:2px solid #245e85;background:#d7e9fa88}#inspector p{margin:4px 0}
+main{padding:14px 20px}section{padding:13px;margin:10px 0}.tool-menu{display:inline-block}.tool-menu>summary,#inspectorPanel>summary{cursor:pointer;font-weight:650}.tool-menu>summary{border:1px solid #b8c9d6;border-radius:6px;padding:8px;background:white}.tool-pop{display:flex;flex-wrap:wrap;align-items:center;gap:8px;background:#fff;border:1px solid #b8c9d6;border-radius:8px;box-shadow:0 4px 16px #20364a30;padding:9px;position:fixed;z-index:11;width:max-content;max-width:min(520px,calc(100vw - 16px));overflow:auto}.tool-pop .bar,.tool-pop #capacityPanel{width:100%}.silence-controls{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin-top:8px;padding:8px;border:1px solid #c5d9e6;border-radius:6px;background:#f2f7fb}.silence-controls #quickSilence{display:flex;flex-wrap:wrap;gap:6px;max-width:100%}.silence-controls #seconds{width:5.5em}.silence-controls small{flex-basis:100%}.inspector-section{margin-top:8px}#alignmentInput{max-width:100%}
+#exportDialog label{margin-top:10px}#exportDialog label[hidden],#exportEncoderNotice[hidden]{display:none}#exportDialog select{width:100%}#exportDialog dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 12px}#exportDialog dd{margin:0;overflow-wrap:anywhere}
+.export-footer{display:flex;align-items:center;justify-content:space-between;gap:8px 16px;flex-wrap:wrap;margin-top:14px;padding-top:12px;border-top:1px solid #d4e0e8}.export-footer button{margin-inline-start:auto;padding-inline:20px;font-weight:650}
+.product-header,.product-footer{display:flex;align-items:center;gap:6px 12px;flex-wrap:wrap}.product-header h1{margin:0}.product-header button{margin-inline-start:auto}.product-footer{padding-top:6px}.product-footer button{padding:4px 8px}.product-dialog{max-height:calc(100vh - 2rem);overflow:auto}.product-dialog dt{font-weight:650}.product-dialog dd{margin:0 0 8px}.product-dialog p,.product-dialog li{line-height:1.55}
+#productHelp{width:min(760px,calc(100% - 20px));max-height:calc(100dvh - 20px);padding:16px;overflow:hidden}#productHelp[open]{display:flex;flex-direction:column}#productHelp h2{margin:0 0 10px}.help-tabs,.help-footer,.about-links{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px}.help-tabs{padding-bottom:8px;border-bottom:1px solid #d4e0e8}.help-tabs [aria-selected=true]{background:#245e85;color:white}#helpContent{min-height:0;overflow:auto;overscroll-behavior:contain;padding:8px 4px}.help-footer{border-top:1px solid #d4e0e8;padding-top:8px;justify-content:space-between}.help-footer a,.about-links a{color:#245e85;text-decoration:underline;text-underline-offset:3px}.about-links a:focus-visible,.help-footer a:focus-visible{outline:2px solid #245e85;outline-offset:3px}#productHelp section{margin:0;padding:2px 4px;border:0}.guide-quick{list-style:none;padding:0;margin:0}.guide-quick li{display:flex;gap:10px;margin:8px 0}.guide-quick li span{color:#245e85}.guide-quick p{margin:0}.guide-pairs{margin:0}#helpShortcutTable table{width:100%;border-collapse:collapse}#helpShortcutTable th,#helpShortcutTable td{padding:5px;text-align:left;border-bottom:1px solid #d4e0e8}
+.lesson-note{background:#edf4fa;border-inline-start:3px solid #245e85;padding:10px 14px}.lesson-steps{padding-inline-start:2em}.lesson-steps li{padding-inline-start:.32em;margin-bottom:12px}.lesson-steps li::marker{font-weight:700;color:#245e85}.lesson-steps p,.lesson-compare p{margin:3px 0 0}.lesson-compare{border-block:1px solid #d4e0e8;padding:8px 0}.lesson-compare strong{margin-inline-end:.6em}.lesson-faq,.lesson-topic{margin-block:20px}.lesson-faq details{border-top:1px solid #d4e0e8}.lesson-faq details:last-child{border-bottom:1px solid #d4e0e8}.lesson-faq summary{padding:9px 4px;font-weight:650;cursor:pointer;color:#20364a}.lesson-faq summary::marker{color:#245e85}.lesson-faq summary:focus-visible{outline:2px solid #245e85;outline-offset:-2px}.lesson-answer{padding:0 16px 10px}.lesson-answer p,.lesson-topic p{margin:0}.lesson-topic{border-bottom:1px solid #d4e0e8;padding-bottom:12px}.lesson-topic h4{margin:11px 0 4px}.lesson-topic h3{color:#245e85;margin:0 0 8px}.lesson-topic a{display:inline-block;margin-top:8px;color:#245e85}.lesson-faq h4{margin:0 0 6px}#helpShortcutTable kbd{display:inline-block;border:1px solid #a7b7c4;border-radius:4px;padding:1px 5px;white-space:nowrap;background:#f1f6fa}
+.languageControls{display:inline-flex;gap:.2rem;align-items:center;margin-inline-start:.35rem}.languageControls button{white-space:nowrap}.languageControls button[aria-pressed="true"]{outline:2px solid currentColor;outline-offset:-2px;font-weight:700}.guideExternalIcon{font-size:.8em}html[lang="en-GB"] #clipMenu{max-width:min(28rem,calc(100vw - 12px))}.library-footer{flex:1 0 100%;overflow-wrap:anywhere}.library-about{border:0;border-top:1px solid #bccedb;border-radius:0;margin:16px 0 0;padding:12px 0 0;overflow-wrap:anywhere}.library-about h3{margin:0 0 8px}.library-about p{margin:8px 0}</style><script src="./mp3-encoder/lamejs.iife.js"></script><script src="./i18n.js"></script><main><header class="product-header">
+  <img src="./logo.svg" width="40" height="40" alt="">
+  <div><h1><!--l10n:term.83-->聆聽錄音製作助手</h1><small><!--l10n:editor.2-->Listening Audio Editor · V4.0 發佈候選版</small></div>
+  <button type="button" data-product-dialog="productHelp" aria-haspopup="dialog"><!--l10n:term.167-->使用說明</button>
+<div class="languageControls" role="group" aria-label="介面語言" data-l10n-aria-label="language.switch"><button type="button" data-language="zh-HK" lang="zh-HK" aria-pressed="true">繁中</button><button type="button" data-language="en-GB" lang="en-GB" aria-pressed="false">EN</button></div></header><section><div id="projectHeader"><strong id="projectName"></strong><small id="projectState" aria-live="polite"></small></div><div class="bar main-tools"><button id="newProject"><!--l10n:term.100-->新工程</button><button id="open"><!--l10n:term.105-->開啟工程</button><button id="save"><!--l10n:term.106-->儲存工程</button><details class="tool-menu" id="importMenu"><summary><!--l10n:term.22-->匯入</summary><div class="tool-pop"><button class="primary" id="import"><!--l10n:term.23-->附加錄音</button><button id="insertAudio"><!--l10n:term.24-->插入錄音</button></div></details><button id="undo"><!--l10n:term.111-->復原</button><button id="redo"><!--l10n:term.112-->重做</button><details class="tool-menu" id="projectMenu"><summary><!--l10n:term.99-->工程</summary><div class="tool-pop"><button id="renameProject"><!--l10n:term.109-->重新命名</button><button id="reviewDownloads" hidden><!--l10n:term.116-->確認工程下載</button><button id="shortcuts"><!--l10n:term.173-->快捷鍵</button><div class="bar timeline-controls"><label><!--l10n:term.122-->長度模式 <select id="lengthMode"><option value="auto"><!--l10n:term.123-->自動長度</option><option value="fixed"><!--l10n:term.124-->固定長度</option></select></label><label id="tailLabel"><!--l10n:term.125-->額外末段靜音 <input id="tail" type="text" placeholder="0:00.000"></label><label id="fixedLabel" hidden><!--l10n:term.126-->固定總長度 <input id="fixedLength" type="text" placeholder="45:00.000"></label><small id="lengthSummary"></small></div><details id="capacityPanel"><summary><!--l10n:term.133-->工程容量 <strong id="capacityState"></strong></summary>
+  <div id="capacityDetails"></div></details><button id="clear"><!--l10n:term.136-->清空時間軸</button><button id="endSession"><!--l10n:term.137-->結束工作階段</button></div></details><input id="insertFiles" type="file" multiple accept="audio/*,.mp3,.wav,.m4a" hidden><input type="file" id="files" multiple accept="audio/*,.m4a" hidden><input type="file" id="project" accept=".listen,.json" hidden></div><div id="sessionWait" hidden><span id="sessionWaitMessage" role="status"></span> <button id="cancelSessionWait"><!--l10n:term.138-->取消等待</button></div><p id="drop"><!--l10n:editor.3-->亦可將音訊檔案拖曳到這裏（MP3、WAV、M4A 等）</p></section><section><div class="bar"><h2><!--l10n:term.1-->音訊時間軸</h2><button id="zoomOut" aria-label="縮小時間軸" data-l10n-aria-label="term.6">－</button><label><!--l10n:editor.4-->縮放 <input id="zoom" type="range" aria-label="時間軸縮放" data-l10n-aria-label="term.5" min="0" max="1000" step="any"></label><button id="zoomIn" aria-label="放大時間軸" data-l10n-aria-label="term.7">＋</button><button id="fit"><!--l10n:term.8-->全覽工程</button><label><input id="snap" type="checkbox" checked><!--l10n:term.9-->自動吸附</label></div><div class="bar timeline-controls"><button id="goCursor"><!--l10n:term.10-->前往播放游標</button><label><!--l10n:term.11-->前往指定時間 <input id="goTime" type="text" placeholder="44:30.000"></label><button id="goTo"><!--l10n:term.12-->前往</button></div><div class="bar" role="group" aria-label="時間軸播放控制" data-l10n-aria-label="term.177"><button class="primary" id="play"><!--l10n:term.14-->播放</button><button id="stop"><!--l10n:term.16-->停止</button><button id="goStart"><!--l10n:term.17-->前往開首</button><button id="goEnd"><!--l10n:term.18-->前往結尾</button><strong id="total"></strong></div><p id="trimReadout" role="status"></p><div class="scroll" id="scroll"><div id="track"><div id="ruler"></div><div id="insertion" hidden></div><div id="insertShift" hidden></div><div id="selectionBox" hidden></div></div></div><div class="silence-controls" role="group" aria-labelledby="silenceTitle" aria-describedby="silenceHint"><strong id="silenceTitle"><!--l10n:term.90-->作答時間（靜音）</strong><div id="quickSilence" role="group" aria-label="快速加入靜音" data-l10n-aria-label="term.96"></div><label><!--l10n:term.97-->自訂秒數 <input id="seconds" type="number" value="30" min="0.1" max="3600" step="0.1"></label><button id="silence"><!--l10n:term.92-->加入靜音</button><small id="silenceHint"><!--l10n:editor.5-->游標在交界或空白處時，靜音加在該處。游標在錄音內時，靜音加在該段末端。後續錄音會順延。</small></div><p><small><!--l10n:editor.6-->點時間尺定位。拖曳片段移動，拖曳空白框選。右鍵查看片段操作，底部兩端控制點用於裁剪。</small></p><div class="bar edit-tools"><button id="split"><!--l10n:term.40-->在游標分割</button><button id="remove"><!--l10n:term.44-->刪除（保留空白）</button><details class="tool-menu" id="editMenu"><summary><!--l10n:term.31-->片段操作</summary><div class="tool-pop"><button id="left"><!--l10n:editor.7-->← 前移</button><button id="right"><!--l10n:editor.8-->後移 →</button><button id="duplicate"><!--l10n:term.43-->複製</button><button id="ripple"><!--l10n:term.45-->連動刪除</button><button id="alignEnd"><!--l10n:term.129-->對齊工程結尾</button></div></details></div></section><section class="inspector-section"><details id="inspectorPanel" open><summary><!--l10n:term.32-->片段屬性</summary><div id="inspector"></div><div class="bar" role="group" aria-label="自動統一音量" data-l10n-aria-label="term.61"><button id="normalizeSelected"><!--l10n:editor.9-->統一所選音量（0 段）</button><button id="normalizeAll"><!--l10n:editor.10-->統一全工程音量（0 段）</button><small><!--l10n:editor.11-->自動調整錄音音量，並保留峰值空間。</small></div><p id="normalizeResult" hidden aria-hidden="true"></p></details></section><section><div class="bar"><button id="single"><!--l10n:term.20-->試聽選取片段</button><button id="preview"><!--l10n:term.21-->預聽完整錄音</button><button id="cancelMp3" hidden><!--l10n:term.80-->取消 MP3 匯出</button></div><p id="peak" role="status"></p><p id="previewLabel"><!--l10n:editor.12-->請選擇預聽模式。</p><audio id="player" controls></audio><p id="status" role="status"><!--l10n:editor.13-->請先匯入音訊。</p><small><!--l10n:editor.14-->工程檔包含原始音訊，請妥善保存。WAV 和 MP3 均在本機處理。MP3 經壓縮，部分播放器會播放少量額外的起始延遲或尾端填充。 <a href="./LICENSE.md"><!--l10n:term.155-->教育使用授權</a> · <a href="./THIRD-PARTY-NOTICES.md"><!--l10n:term.156-->第三方授權</a> · <a href="./PRIVACY.md"><!--l10n:term.143-->私隱聲明</a> · <a href="./mp3-encoder/README.md" target="_blank" rel="noopener"><!--l10n:editor.15-->LAME 編碼器授權</a> · <a href="./mp3-encoder/lamejs-1.2.7-proeil-fft-source.tar.gz" download><!--l10n:term.159-->對應原始碼</a></small><div class="export-footer"><strong id="exportTotal"></strong><button class="primary" id="exportAudio" type="button" aria-haspopup="dialog"><!--l10n:term.78-->匯出音訊</button></div></section><footer class="product-footer">
+  <small>© 2026 ProEil</small>
+  <button type="button" data-product-dialog="productHelp" aria-haspopup="dialog"><!--l10n:term.167-->使用說明</button>
+  <button type="button" data-product-dialog="productPrivacy" aria-haspopup="dialog"><!--l10n:term.143-->私隱聲明</button>
+  <button type="button" data-product-dialog="productAbout" aria-haspopup="dialog"><!--l10n:term.175-->關於本軟件</button>
+<small class="library-footer"><!--l10n:library.short-->使用修改版 @breezystack/lamejs 1.2.7。上游套件聲明採用 GNU LGPL v3.0。 <span>© 2001 David Robinson and Glen Sawyer</span><br><a href="./THIRD-PARTY-NOTICES.md"><!--l10n:library.notices-->第三方版權及授權聲明</a> · <a href="./mp3-encoder/LGPL-3.0.txt">GNU LGPL v3.0</a> · <a href="./mp3-encoder/GPL-3.0.txt">GNU GPL v3.0</a></small>
+</footer></main>
+<dialog class="project-dialog product-dialog" id="productHelp" aria-labelledby="productHelpTitle"><h2 id="productHelpTitle" tabindex="-1" autofocus><!--l10n:term.167-->使用說明</h2><div class="help-tabs" role="tablist" aria-label="說明主題" data-l10n-aria-label="term.176"><button id="helpTab0" type="button" role="tab" aria-controls="helpPanel0" aria-selected="true" tabindex="0"><!--l10n:term.171-->快速入門</button><button id="helpTab1" type="button" role="tab" aria-controls="helpPanel1" aria-selected="false" tabindex="-1"><!--l10n:term.172-->剪輯技巧</button><button id="helpTab2" type="button" role="tab" aria-controls="helpPanel2" aria-selected="false" tabindex="-1"><!--l10n:term.173-->快捷鍵</button><button id="helpTab3" type="button" role="tab" aria-controls="helpPanel3" aria-selected="false" tabindex="-1"><!--l10n:term.174-->常見問題</button></div><div id="helpContent"><section role="tabpanel" id="helpPanel0" aria-labelledby="helpTab0" tabindex="0"><p class="lesson-note"><!--l10n:editor.16-->本工具的音訊剪輯及編碼均在使用者自己的瀏覽器內完成，正常操作毋須上載錄音或工程檔案。開發者不會透過本工具收集錄音及工程內容。 請遵守校方資料保安規定。處理機密考試錄音、學生個人資料或其他敏感內容前，先確認校方是否批准使用網上工具；如未獲批准，請使用校方認可的本機工具。</p><ol class="lesson-steps"><li><strong><!--l10n:editor.17-->新建工程</strong><p><!--l10n:editor.18-->按「新工程」，輸入方便辨認的工程名稱。</p></li><li><strong><!--l10n:editor.19-->匯入錄音</strong><p><!--l10n:editor.20-->在「匯入」選「附加錄音」，加入要使用的音訊。</p></li><li><strong><!--l10n:editor.21-->排列錄音</strong><p><!--l10n:editor.22-->按需要拖曳片段，將錄音排成要播放的次序。</p></li><li><strong><!--l10n:editor.23-->預聽錄音</strong><p><!--l10n:editor.24-->按「預聽完整錄音」，核對先後次序。</p></li><li><strong><!--l10n:term.106-->儲存工程</strong><p><!--l10n:editor.25-->按「儲存工程」。到下載資料夾核對 .listen 檔案後，再於程式確認。</p></li><li><strong><!--l10n:term.78-->匯出音訊</strong><p><!--l10n:editor.26-->按右下「匯出音訊」，選擇 MP3 或 WAV，再確認匯出。</p></li></ol><div class="lesson-compare"><p><strong><!--l10n:term.106-->儲存工程</strong><!--l10n:editor.27-->保留可再編輯的 .listen。</p><p><strong><!--l10n:term.78-->匯出音訊</strong><!--l10n:editor.28-->取得可播放的 MP3 或 WAV。</p></div><p><strong><!--l10n:editor.29-->完成檢查：</strong><!--l10n:editor.30-->下載資料夾有工程及成品，而且成品可播放。你的第一份聆聽錄音已完成。</p><p><!--l10n:editor.31-->如需留作答時間，可在時間軸下方按所需秒數。</p></section><section role="tabpanel" id="helpPanel1" aria-labelledby="helpTab1" tabindex="0" hidden><div class="lesson-topic"><h3><!--l10n:editor.32-->排列及移動錄音</h3><h4><!--l10n:term.46-->自由移動</h4><p><!--l10n:editor.33-->把片段拖到足夠空白，其他片段不移動。原位置留白。</p><h4><!--l10n:term.47-->智能插入移動</h4><p><!--l10n:editor.34-->拖到片段交界。看到綠線及「插入移動」後放手。程式填補原位置並重新編排後續片段。</p><h4><!--l10n:editor.35-->插入新錄音或移動多段</h4><p><!--l10n:editor.36-->先定位，再用「匯入」內的「插入錄音」。多選可用 Ctrl＋單擊或框選；整組插入須連續選取。</p><a href="./user-guide.html#s8" target="_blank" rel="noopener"><!--l10n:editor.37-->查看圖解指南</a></div><div class="lesson-topic"><h3><!--l10n:editor.38-->剪輯及刪除錄音</h3><h4><!--l10n:editor.39-->裁剪及分割</h4><p><!--l10n:editor.40-->拖曳底部兩端可裁剪。把游標放在片段內，再按「在游標分割」。</p><h4><!--l10n:term.44-->刪除（保留空白）</h4><p><!--l10n:editor.41-->把選取片段移除，其餘片段維持原位。</p><h4><!--l10n:term.45-->連動刪除</h4><p><!--l10n:editor.42-->後續片段補回所刪片段佔用的時間，原有靜音會保留。</p><a href="./user-guide.html#s7" target="_blank" rel="noopener"><!--l10n:editor.37-->查看圖解指南</a></div><div class="lesson-topic"><h3><!--l10n:editor.43-->控制考試時間</h3><h4><!--l10n:term.91-->作答靜音</h4><p><!--l10n:editor.44-->要在兩段錄音之間加入作答時間，先把游標定位於交界，再在時間軸下方的「作答時間（靜音）」選擇秒數。游標在錄音片段內部時，靜音會加在該段末端。</p><h4><!--l10n:editor.45-->固定長度及結尾</h4><p><!--l10n:editor.46-->在「工程」設定固定長度，選取結束指示後從「片段操作」執行「對齊工程結尾」。</p><a href="./user-guide.html#s10" target="_blank" rel="noopener"><!--l10n:editor.37-->查看圖解指南</a></div><div class="lesson-topic"><h3><!--l10n:editor.47-->改善錄音效果</h3><h4><!--l10n:editor.48-->調整音量</h4><p><!--l10n:editor.49-->在片段屬性手動調整，或按「統一所選音量」／「統一全工程音量」。核對範圍及確認後，再預聽結果。遇削波警告時可先降低音量。</p><a href="./user-guide.html#s11" target="_blank" rel="noopener"><!--l10n:editor.37-->查看圖解指南</a></div></section><section role="tabpanel" id="helpPanel2" aria-labelledby="helpTab2" tabindex="0" hidden><p><!--l10n:editor.50-->在文字及數值欄位中，可照常使用文字編輯快捷鍵。</p><div id="helpShortcutTable"></div><p><!--l10n:editor.51-->時間軸縮放：在時間軸範圍內按住 Ctrl 並滾動滑鼠滾輪。</p></section><section role="tabpanel" id="helpPanel3" aria-labelledby="helpTab3" tabindex="0" hidden><p class="lesson-note"><!--l10n:editor.16-->本工具的音訊剪輯及編碼均在使用者自己的瀏覽器內完成，正常操作毋須上載錄音或工程檔案。開發者不會透過本工具收集錄音及工程內容。 請遵守校方資料保安規定。處理機密考試錄音、學生個人資料或其他敏感內容前，先確認校方是否批准使用網上工具；如未獲批准，請使用校方認可的本機工具。</p><div class="lesson-faq"><h4><!--l10n:editor.52-->錄音匯入及編排</h4><details><summary><!--l10n:editor.53-->錄音為何無法放置？</summary><div class="lesson-answer"><p><!--l10n:editor.54-->候選位置重疊或超出固定長度時，請找足夠空白或合法交界。</p></div></details><details><summary><!--l10n:editor.55-->拖曳時沒有綠線？</summary><div class="lesson-answer"><p><!--l10n:editor.56-->靠近另一片段的開始或結束處。可先放大時間軸再拖。</p></div></details></div><div class="lesson-faq"><h4><!--l10n:editor.57-->剪輯操作</h4><details><summary><!--l10n:editor.58-->想移動卻裁剪了？</summary><div class="lesson-answer"><p><!--l10n:editor.59-->按復原，再從片段名稱或波形起手；底部兩端是裁剪控制點。</p></div></details><details><summary><!--l10n:editor.60-->如何到達指定時間？</summary><div class="lesson-answer"><p><!--l10n:editor.61-->在「前往指定時間」輸入如 29:30.000，然後按「前往」。</p></div></details></div><div class="lesson-faq"><h4><!--l10n:editor.62-->工程儲存</h4><details><summary><!--l10n:editor.63-->如何確認工程已儲存？</summary><div class="lesson-answer"><p><!--l10n:editor.64-->到下載資料夾核對 .listen，再在程式確認。瀏覽器開始下載及成功儲存是兩個步驟。</p></div></details></div><div class="lesson-faq"><h4><!--l10n:editor.65-->音量及音訊匯出</h4><details><summary><!--l10n:editor.66-->為甚麼 MP3 匯出較慢？</summary><div class="lesson-answer"><p><!--l10n:editor.67-->瀏覽器要壓縮整段錄音。工程愈長，通常需時愈多；可按「取消 MP3 匯出」。</p></div></details><details><summary><!--l10n:editor.68-->找不到 MP3 編碼器？</summary><div class="lesson-answer"><p><!--l10n:editor.69-->先儲存目前工程，再重新載入網站。如果仍未能載入 MP3 編碼器，可先匯出 WAV，或通知網站維護者。</p></div></details><details><summary><!--l10n:editor.70-->各段音量不一致？</summary><div class="lesson-answer"><p><!--l10n:editor.71-->在片段屬性選擇統一所選或全工程音量，或手動調整。確認處理範圍後再預聽。遇削波警告時可降低音量。</p></div></details></div><div class="lesson-faq"><h4><!--l10n:editor.72-->容量及效能</h4><details><summary><!--l10n:editor.73-->工程太大怎麼辦？</summary><div class="lesson-answer"><p><!--l10n:editor.74-->在「工程」查看容量，將工程分段，或先把過大的來源分成較短檔案。</p></div></details></div><div class="lesson-faq"><h4><!--l10n:editor.75-->私隱及資料安全</h4><details><summary><!--l10n:editor.76-->如何處理敏感錄音？</summary><div class="lesson-answer"><p><!--l10n:editor.77-->請遵守校方資料保安規定。處理機密考試錄音、學生個人資料或其他敏感內容前，先確認校方是否批准使用網上工具；如未獲批准，請使用校方認可的本機工具。</p></div></details></div></section></div><form method="dialog" class="help-footer"><a href="./user-guide.html" target="_blank" rel="noopener"><!--l10n:editor.78-->使用指南</a><button><!--l10n:term.141-->關閉</button></form></dialog>
+<dialog class="project-dialog product-dialog" id="productPrivacy" aria-labelledby="productPrivacyTitle">
+<h2 id="productPrivacyTitle"><!--l10n:term.143-->私隱聲明</h2>
+<p><!--l10n:editor.79-->網上版會從託管網站載入編輯器及本機運行所需的程式資源，託管服務可能處理一般連線資訊。錄音及工程在瀏覽器內處理，正常操作不會上傳錄音、工程內容或名稱。</p>
+<p><!--l10n:editor.80-->軟件沒有帳戶、追蹤或分析功能，也不使用持久化瀏覽器儲存保存工程。請遵守校方資料保安規定。涉及機密考試錄音、學生個人資料或其他敏感內容，請先確認校方是否容許使用網上工具。如未獲批准，請使用校方認可的本機工具。</p>
+<p><!--l10n:editor.81-->.listen 未經加密，包含仍被引用的完整原始錄音，包括已裁剪部分。儲存及匯出的檔案由使用者管理。結束工作階段會清除程式的工程引用。瀏覽器、作業系統、擴充功能及其他軟件的處理方式不受本工具控制，這個操作不等同安全抹除。</p>
+<p><a href="./user-guide.html#privacy" target="_blank" rel="noopener"><!--l10n:editor.82-->私隱及安全使用指引</a></p><form method="dialog"><div class="bar"><button autofocus><!--l10n:term.141-->關閉</button></div></form>
+</dialog>
+<dialog class="project-dialog product-dialog" id="productAbout" aria-labelledby="productAboutTitle">
+<img src="./logo.svg" width="48" height="48" alt=""><h2 id="productAboutTitle"><!--l10n:term.175-->關於本軟件</h2>
+<p><strong><!--l10n:term.83-->聆聽錄音製作助手</strong><br><!--l10n:editor.2-->Listening Audio Editor · V4.0 發佈候選版</p>
+<p>© 2026 ProEil</p><p><!--l10n:editor.83-->為教育工作者簡化聆聽練習、教學錄音及評估錄音的編排、剪輯和匯出。</p>
+<p><!--l10n:editor.84-->ProEil 自家材料按教育使用授權免費供非商業教育用途。正式發佈待確認。</p>
+<section class="library-about" aria-labelledby="libraryAboutTitle"><h3 id="libraryAboutTitle"><!--l10n:library.heading-->第三方 MP3 編碼器</h3><p><!--l10n:library.short-->使用修改版 @breezystack/lamejs 1.2.7。上游套件聲明採用 GNU LGPL v3.0。</p><p><!--l10n:library.lineage-->程式庫源自 LAME，經 Ken Händel 的 jump3r Java 移植及 Alex Zhukov 的 lamejs JavaScript 移植。</p><p><!--l10n:library.fft-->ProEil 候選修改於 2026 年 11 月 30 日替換 FFT 頻譜分析模組。</p><p><strong><!--l10n:library.copyright-->原始碼保留的部分版權聲明</strong><br>© 1999–2000 Mark Taylor · © 2001–2002 Naoki Shibata · © 1999–2005 Takehiro Tominaga · © 2000–2008 Robert Hegemann · © 2000–2005 Gabriel Bouvigne · © 2000–2005 Alexander Leidinger<br>© 2001 David Robinson and Glen Sawyer</p><p><!--l10n:library.terms-->上游個別檔案保留各自的 Library GPL 或 LGPL 通知。適用的歷史移植權利仍待覆核。</p><p class="about-links"><a href="./THIRD-PARTY-NOTICES.md"><!--l10n:library.notices-->第三方版權及授權聲明</a> · <a href="./mp3-encoder/LGPL-3.0.txt">GNU LGPL v3.0</a> · <a href="./mp3-encoder/GPL-3.0.txt">GNU GPL v3.0</a> · <a href="./mp3-encoder/lamejs-1.2.7-proeil-fft-source.tar.gz" download><!--l10n:term.159-->對應原始碼</a> · <a href="./mp3-encoder/RELINK.md"><!--l10n:library.relink-->編碼器替換及重組指引</a></p></section>
+<p class="about-links"><a href="./user-guide.html#privacy" target="_blank" rel="noopener"><!--l10n:editor.85-->私隱及安全指引</a> <a href="./user-guide.html" target="_blank" rel="noopener"><!--l10n:editor.86-->使用指南</a> <a href="./mp3-encoder/README.md" target="_blank" rel="noopener"><!--l10n:term.158-->第三方軟件及授權</a></p><form method="dialog"><div class="bar"><button autofocus><!--l10n:term.141-->關閉</button></div></form>
+</dialog>
+<dialog class="project-dialog" id="exportDialog" aria-labelledby="exportTitle">
+  <form id="exportForm">
+    <h2 id="exportTitle"><!--l10n:term.79-->匯出錄音</h2>
+    <label><!--l10n:term.130-->檔案名稱 <input id="exportName" type="text" autofocus></label>
+    <label><!--l10n:term.67-->音訊格式 <select id="exportFormat"><option value="mp3">MP3</option><option value="wav">WAV</option></select></label>
+    <label id="exportQuality"><!--l10n:term.74-->MP3 音訊品質 <select id="bitrate"><option value="96"><!--l10n:editor.87-->96 kbps（較小檔案）</option><option value="128" selected><!--l10n:editor.88-->128 kbps（建議）</option><option value="192"><!--l10n:editor.89-->192 kbps（較高音質）</option></select></label>
+    <dl><dt><!--l10n:term.127-->工程總長度</dt><dd id="exportDuration"></dd><dt><!--l10n:term.131-->預計檔案名稱</dt><dd id="exportFilename"></dd><dt><!--l10n:term.132-->預計檔案大小（估算）</dt><dd id="exportSize"></dd></dl>
+    <p id="exportEncoderNotice" hidden><!--l10n:editor.90-->未能載入 MP3 編碼器。可先選 WAV，或在儲存工程後重新載入網站。</p>
+    <small><!--l10n:editor.91-->錄音在本機處理，不會上傳。</small>
+    <div class="bar"><button id="cancelExport" type="button"><!--l10n:term.140-->取消</button><button id="confirmExport" type="submit" class="primary"><!--l10n:editor.92-->匯出 MP3</button></div>
+  </form>
+</dialog>
+<dialog class="project-dialog" id="insertDialog" aria-labelledby="insertTitle">
+  <form method="dialog">
+    <h2 id="insertTitle"><!--l10n:term.24-->插入錄音</h2>
+    <p id="insertSummary"></p>
+    <ol id="insertOrder"></ol>
+    <p id="insertErrors"></p>
+    <div class="bar"><button value="confirm" id="confirmInsert"><!--l10n:term.24-->插入錄音</button><button value="cancel" autofocus><!--l10n:term.140-->取消</button></div>
+  </form>
+</dialog>
+<dialog class="project-dialog" id="movePositionDialog" aria-labelledby="movePositionTitle"><form method="dialog">
+  <h2 id="movePositionTitle"><!--l10n:term.48-->插入移動</h2><label><!--l10n:term.49-->原時間軸插入位置 <input id="alignmentInput" placeholder="0:10.000" autofocus></label>
+  <p><!--l10n:editor.93-->輸入片段交界或空白位置。後續錄音會重新編排。</p>
+  <div class="bar"><button value="confirm"><!--l10n:term.48-->插入移動</button><button value="cancel"><!--l10n:term.140-->取消</button></div>
+</form></dialog><dialog class="project-dialog" id="nameDialog" aria-labelledby="nameTitle">
+  <form method="dialog">
+    <h2 id="nameTitle"></h2>
+    <label for="nameInput"><!--l10n:term.108-->工程名稱
+      <input id="nameInput" type="text" placeholder="例如：六年級第一次聆聽考試" data-l10n-placeholder="editor.94" autofocus>
+    </label>
+    <div class="bar"><button id="cancelName" type="button"><!--l10n:term.140-->取消</button><button class="primary" id="confirmName" value="confirm"><!--l10n:term.139-->確認</button></div>
+  </form>
+</dialog>
+<dialog class="project-dialog" id="unsavedDialog" aria-labelledby="unsavedTitle" aria-describedby="unsavedMessage unsavedDetail">
+  <form method="dialog">
+    <h2 id="unsavedTitle"><!--l10n:term.113-->尚有未儲存的修改</h2>
+    <p id="unsavedMessage"></p><p id="unsavedDetail" hidden></p>
+    <div class="bar">
+      <button value="cancel" autofocus><!--l10n:term.140-->取消</button>
+      <button id="discardUnsaved" value="discard"><!--l10n:term.115-->不儲存</button>
+      <button class="primary" id="saveUnsaved" value="save"><!--l10n:term.114-->儲存工程後繼續</button>
+    </div>
+  </form>
+</dialog>
+<dialog class="project-dialog" id="clearConfirm" aria-labelledby="clearTitle" aria-describedby="clearWarning">
+  <form method="dialog">
+    <h2 id="clearTitle"><!--l10n:term.136-->清空時間軸</h2>
+    <p id="clearWarning"><!--l10n:editor.95-->所有錄音將從時間軸移除，但仍可透過『復原』取回。如已完成機密錄音的製作，請使用『結束工作階段』。</p>
+    <div class="bar"><button value="cancel" autofocus><!--l10n:term.140-->取消</button><button value="clear"><!--l10n:term.136-->清空時間軸</button></div>
+  </form>
+</dialog>
+<dialog class="project-dialog" id="sessionConfirm" aria-labelledby="sessionTitle" aria-describedby="sessionWarning sessionLimit">
+  <form method="dialog">
+    <h2 id="sessionTitle"><!--l10n:term.137-->結束工作階段</h2>
+    <p id="sessionWarning"><!--l10n:editor.96-->此操作將清除目前工程、原始錄音引用、預覽資料及所有復原／重做紀錄。完成後將無法復原。</p>
+    <p id="sessionLimit"><!--l10n:editor.97-->已儲存的工程及已匯出的音訊檔案不會被刪除。此功能不等同安全抹除電腦資料。</p>
+    <div class="bar"><button value="cancel" autofocus><!--l10n:term.140-->取消</button><button value="continue"><!--l10n:editor.98-->繼續</button></div>
+  </form>
+</dialog>
+<dialog class="project-dialog" id="saveWarning" aria-labelledby="saveWarningTitle" aria-describedby="saveFileName savePrivacy saveSharing">
+  <form method="dialog">
+    <h2 id="saveWarningTitle"><!--l10n:term.106-->儲存工程</h2>
+    <p><!--l10n:editor.99-->預計下載檔名　<strong id="saveFileName"></strong></p>
+    <p id="savePrivacy"><!--l10n:editor.100-->工程檔案（.listen）包含仍被引用的完整原始錄音，包括已裁剪的部分，並未經加密。如涉及測驗、考試或個人資料，請儲存於校方認可的安全位置。</p>
+    <p id="saveSharing"><!--l10n:editor.101-->如只需分享剪輯完成的錄音，請匯出 WAV 或 MP3，並先核對內容及檔案名稱。</p>
+    <div class="bar"><button value="cancel" autofocus><!--l10n:term.140-->取消</button><button class="primary" value="download"><!--l10n:term.121-->下載工程</button></div>
+  </form>
+</dialog>
+<dialog class="project-dialog" id="saveConfirmation" aria-labelledby="saveConfirmationTitle" aria-describedby="saveConfirmationMessage confirmationFileName">
+  <form method="dialog">
+    <h2 id="saveConfirmationTitle"><!--l10n:editor.102-->請確認工程已成功儲存</h2>
+    <p id="saveConfirmationMessage"><!--l10n:editor.103-->已向瀏覽器發出工程下載要求。請檢查下載資料夾，確認檔案已成功儲存。</p>
+    <label id="downloadPickerLabel"><!--l10n:editor.104-->待確認的下載 <select id="downloadPicker"></select></label>
+    <p><!--l10n:editor.99-->預計下載檔名　<strong id="confirmationFileName"></strong></p>
+    <p id="confirmationVersion"></p>
+    <div class="bar"><button value="later" autofocus><!--l10n:editor.105-->返回工程，稍後確認</button><button id="endAfterDownload" value="end"><!--l10n:editor.106-->返回工程並準備結束</button><button class="primary" value="confirmed"><!--l10n:editor.107-->已確認儲存成功</button></div>
+  </form>
+</dialog>
+<dialog class="project-dialog" id="normalizeDialog" aria-labelledby="normalizeTitle" aria-describedby="normalizeScope normalizeWarning"><h2 id="normalizeTitle"><!--l10n:editor.108-->確認統一音量</h2><p id="normalizeScope"></p><p id="normalizeWarning"><!--l10n:editor.109-->這會重新設定相關錄音片段的音量，包括先前手動調整的音量。完成後可以復原。</p><form method="dialog" class="bar"><button value="cancel" autofocus><!--l10n:term.140-->取消</button><button value="confirm" class="primary"><!--l10n:editor.110-->確認調整</button></form></dialog><dialog id="shortcutHelp" aria-labelledby="shortcutTitle"><h2 id="shortcutTitle"><!--l10n:editor.111-->快捷鍵一覽</h2><table><thead><tr><th scope="col"><!--l10n:editor.112-->類別</th><th scope="col"><!--l10n:editor.113-->操作</th><th scope="col"><!--l10n:editor.114-->按鍵</th></tr></thead><tbody id="shortcutRows"></tbody></table><form method="dialog"><button autofocus><!--l10n:term.141-->關閉</button></form></dialog><div id="clipMenu" role="menu" aria-label="片段操作" data-l10n-aria-label="term.31" hidden></div><span id="guideNewTabDescription" hidden><!--l10n:guide.newTab-->在新分頁開啟</span>
+<script>
+const L = globalThis.editorI18n;
+const t = L.t;
+
+'use strict';
+const $ = id => document.getElementById(id);
+const RATE = 44100, MB = 1000000, MIN_SILENCE = RATE / 10;
+const CAPACITY = Object.freeze({
+  warning: .8, fileBytes: 100 * MB, rawBytes: 200 * MB, projectBytes: 300 * MB,
+  sourceCount: 100, clipCount: 500, timelineFrames: 60 * 60 * RATE,
+  retainedSources: 140, retainedRawBytes: 240 * MB, retainedDecodedBytes: 680 * MB,
+  workingRawBytes: 440 * MB, workingDecodedBytes: 1240 * MB,
+  sourceDecodedBytes: 680 * MB, sourceChannels: 8, textLength: 4096,
+  downloadCount: 12, downloadBytes: 600 * MB, downloadLifetime: 60000,
+  probeBytes: 65536, base64Chunk: 49152
+});
+const LIMIT = CAPACITY.timelineFrames;
+const frame = seconds => Math.round(seconds * RATE);
+const duration = clip => clip.end - clip.start;
+const endAt = clip => clip.position + duration(clip);
+const timelineOrder = (a, b) => a.position - b.position;
+let tailFrames = 0, fixedFrames = null, clipSerial = 0;
+function newClipId() {
+  let id;
+  do { id = 'clip-' + (++clipSerial); } while (clips.some(clip => clip.id === id));
+  return id;
+}
+let clips = [], sources = new Map(), history = [], redo = [];
+let groupIds = new Set(), rangeAnchor, marquee;
+let selected = -1, cursor = 0, scale = 12, serial = 0, busy = false;
+let revision = 0, loadedRevision = 0, nextRevision = 0;
+const confirmedRevisions = new Set();
+const pendingDownloads = new Map();
+let downloadSerial = 0, projectFlow = false, unloadGuardActive = false;
+let mp3Job, activeTask;
+let pendingSessionEnd = false, endingSession = false;
+const defaultProjectName = () => t("term.103");
+const applicationTitle = () => t("editor.115");
+const RENAME_ACTION = "term.110";
+let projectName = defaultProjectName(), systemProjectName = true;
+let previewUrl, previewBlob, previewKind;
+let redrawExtra = () => {}, stopExtra = () => {};
+const player = $('player');
+const dirty = () => revision !== loadedRevision && !confirmedRevisions.has(revision);
+const status = read => L.bind($('status'), 'textContent', typeof read === 'function' ? read : () => read);
+function explainError(error) {
+  return error instanceof RangeError || error.name === 'QuotaExceededError' ?
+    t("editor.116") : L.errorText(error) || t('error.unexpected');
+}
+const contentEnd = () => clips.length ? endAt(clips.at(-1)) : 0;
+const total = () => fixedFrames ?? contentEnd() + tailFrames;
+const offset = index => clips[index]?.position ?? 0;
+const editingLimit = () => fixedFrames ?? LIMIT;
+const selection = () => groupIds.size ? clips.filter(clip => groupIds.has(clip.id)) : clips.slice(Math.max(0, selected), selected + 1);
+function setSelection(items, primary = items[0], anchor = primary?.id) {
+  groupIds = new Set(items.length > 1 ? items.map(clip => clip.id) : []);
+  selected = primary ? clips.indexOf(primary) : -1;
+  rangeAnchor = anchor;
+}
+function reconcileSelection() {
+  if (!groupIds.size) return;
+  const live = selection();
+  const primary = live.find(clip => clip === clips[selected]) ?? live[0];
+  const anchor = live.some(clip => clip.id === rangeAnchor) ? rangeAnchor : primary?.id;
+  setSelection(live, primary, anchor);
+}
+function chooseClip(clip, event) {
+  if (event.shiftKey) {
+    const anchor = clips.findIndex(item => item.id === rangeAnchor);
+    const index = clips.indexOf(clip), from = anchor < 0 ? (selected < 0 ? index : selected) : anchor;
+    setSelection(clips.slice(Math.min(from, index), Math.max(from, index) + 1), clip, clips[from].id);
+  } else if (event.ctrlKey) {
+    const items = selection();
+    const next = items.includes(clip) ? items.filter(item => item !== clip) : [...items, clip];
+    setSelection(next, next.includes(clip) ? clip : next[0]);
+  } else setSelection([clip]);
+}
+function positionGroup(items, position, tail = tailFrames) {
+  const group = new Set(items), delta = position - items[0].position;
+  const next = clips.map(clip => group.has(clip) ? { ...clip, position: clip.position + delta } : clip).sort(timelineOrder);
+  try { checkClipLayout(next, tail, fixedFrames); }
+  catch { return null; }
+  return next;
+}
+function commitPositions(next, tail, items, primary, position, action) {
+  const ids = new Set(items.map(clip => clip.id));
+  edit(action, () => {
+    clips = next;
+    tailFrames = tail;
+    const selectedItems = clips.filter(clip => ids.has(clip.id));
+    setSelection(selectedItems, selectedItems.find(clip => clip.id === primary?.id) ?? selectedItems[0]);
+    cursor = position;
+  });
+  showCursor();
+}
+function canPlace(clip, position, length = duration(clip)) {
+  const end = position + length;
+  return Number.isSafeInteger(position) && position >= 0 && length > 0 &&
+    end + tailFrames <= editingLimit() &&
+    !clips.some(other => other.id !== clip.id && position < endAt(other) && end > other.position);
+}
+function placeClip(clip, position) {
+  if (!canPlace(clip, position)) {
+    status(() => t("editor.117"));
+    return false;
+  }
+  if (clip.position === position) return true;
+  edit("editor.118", () => {
+    clip.position = position;
+    clips.sort(timelineOrder);
+    selected = clips.indexOf(clip);
+    cursor = position;
+  });
+  return true;
+}
+function parsePosition(value) {
+  const text = value.trim();
+  const clockValue = /^(\d+):([0-5]?\d(?:\.\d{1,3})?)$/.exec(text);
+  if (clockValue) return frame(Number(clockValue[1]) * 60 + Number(clockValue[2]));
+  if (/^\d+(?:\.\d{1,3})?$/.test(text)) return frame(Number(text));
+  return NaN;
+}
+function setTail(value) {
+  const next = parsePosition(value);
+  if (!Number.isSafeInteger(next) || contentEnd() + next > editingLimit()) {
+    $('tail').value = clock(tailFrames, 3);
+    status(() => t("editor.119"));
+    return;
+  }
+  edit("editor.120", () => { tailFrames = next; });
+}
+function timelineAudio() {
+  const segments = [];
+  let end = 0;
+  for (const clip of clips) {
+    if (clip.position > end) segments.push({ start: 0, end: clip.position - end });
+    segments.push(clip);
+    end = endAt(clip);
+  }
+  if (total() > end) segments.push({ start: 0, end: total() - end });
+  return segments;
+}
+const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
+function clock(frames, decimalPlaces = 1) {
+  const units = 10 ** decimalPlaces;
+  const ticks = Math.round(frames / RATE * units);
+  return Math.floor(ticks / (60 * units)) + ':' +
+    ((ticks % (60 * units)) / units).toFixed(decimalPlaces).padStart(decimalPlaces + 3, '0');
+}
+function capture(action) {
+  return { action, clips: clips.map(clip => ({ ...clip })), selected, cursor, revision, projectName, systemProjectName, tailFrames, fixedFrames, groupIds: [...groupIds], rangeAnchor };
+}
+function sameClips(a, b) {
+  return a.length === b.length && a.every((clip, index) => {
+    const other = b[index];
+    return clip.id === other.id && clip.position === other.position &&
+      clip.source === other.source && clip.name === other.name &&
+      clip.start === other.start && clip.end === other.end && clip.gain === other.gain;
+  });
+}
+function collectSources() {
+  const live = new Set();
+  for (const seq of [clips, ...[...history, ...redo].map(entry => entry.clips)]) {
+    for (const clip of seq) if (clip.source) live.add(clip.source);
+  }
+  for (const id of sources.keys()) if (!live.has(id)) sources.delete(id);
+}
+function invalidatePreview() {
+  stopExtra();
+  if (!previewUrl) return;
+  previewKind = undefined;
+  player.pause();
+  player.removeAttribute('src');
+  player.load();
+  URL.revokeObjectURL(previewUrl);
+  previewUrl = previewBlob = previewKind = undefined;
+  L.bind($('previewLabel'), "textContent", () => t("editor.121"));
+  status(() => t("editor.122"));
+}
+function changed() {
+  reconcileSelection();
+  invalidatePreview();
+  collectSources();
+  cursor = clamp(cursor, 0, total());
+  render();
+}
+function edit(action, apply) {
+  if (busy) return;
+  const before = capture(action);
+  apply();
+  if (clips.length > CAPACITY.clipCount || total() > LIMIT || contentEnd() > editingLimit()) {
+    ({ clips, selected, cursor, tailFrames, fixedFrames, rangeAnchor } = before);
+    groupIds = new Set(before.groupIds);
+    collectSources();
+    render();
+    status(() => t("editor.123") + CAPACITY.clipCount + t("editor.124"));
+    return;
+  }
+  if (before.tailFrames === tailFrames && before.fixedFrames === fixedFrames && sameClips(before.clips, clips)) {
+    ({ selected, cursor } = before);
+    return;
+  }
+  recordEdit(before);
+  changed();
+}
+function recordEdit(before) {
+  history.push(before);
+  if (history.length > 30) history.shift();
+  redo = [];
+  revision = ++nextRevision;
+}
+function stepHistory(from, to, label) {
+  if (busy || !from.length) return;
+  const entry = from.pop();
+  to.push(capture(entry.action));
+  ({ projectName, systemProjectName, revision } = entry);
+  if (entry.action === RENAME_ACTION) {
+    renderProjectName();
+    renderHistoryControls();
+  } else {
+    ({ clips, selected, cursor, tailFrames, fixedFrames, rangeAnchor } = entry);
+    groupIds = new Set(entry.groupIds);
+    changed();
+  }
+  status(() => t(label) + '：' + t(entry.action));
+}
+function field(label, value, apply, bounds) {
+  const wrapper = document.createElement('label');
+  const labelText = document.createTextNode('');
+  wrapper.append(labelText);
+  L.bind(labelText, 'data', label);
+  const input = document.createElement('input');
+  input.value = value;
+  input.disabled = busy;
+  if (bounds) {
+    input.type = 'number';
+    input.min = bounds[0];
+    input.max = bounds[1];
+    input.step = 'any';
+  }
+  input.onchange = () => {
+    const result = bounds ? input.valueAsNumber : input.value.trim();
+    if ((bounds && (!Number.isFinite(result) || result < bounds[0] || result > bounds[1])) ||
+        (!bounds && !result)) {
+      input.value = value;
+      status(() => bounds ? label() + ' · ' + t("editor.125") + bounds[0] + t("editor.126") + bounds[1] + '。' : t("editor.127"));
+      return;
+    }
+    apply(result);
+  };
+  wrapper.append(input);
+  $('inspector').append(wrapper);
+}
+function cutAt(clip, edge, next) {
+  const position = edge === 'start' ? clip.position + next - clip.start : clip.position;
+  const length = edge === 'start' ? clip.end - next : next - clip.start;
+  const max = sources.get(clip.source).mono.length;
+  return next >= 0 && next <= max && canPlace(clip, position, length) ? position : null;
+}
+function setCut(clip, edge, value) {
+  const next = frame(value);
+  const position = cutAt(clip, edge, next);
+  if (position === null) {
+    status(() => t("editor.128"));
+    render();
+  } else if (next !== clip[edge]) {
+    edit("editor.129", () => { clip[edge] = next; clip.position = position; });
+  }
+}
+function timelineFrame(event) {
+  return clamp(frame((event.clientX - $('track').getBoundingClientRect().left) / scale), 0, total());
+}
+let seek;
+let clipExtras = () => {};
+const waveCache = new Map();
+function waveFor(clip) {
+  const width = Math.min(1600, duration(clip), Math.max(1, Math.ceil(duration(clip) / RATE * scale)));
+  const signature = [clip.source, clip.start, clip.end, clip.gain, width].join('/');
+  const cached = waveCache.get(clip.id);
+  if (cached?.signature === signature) return cached.canvas;
+  const canvas = document.createElement('canvas');
+  drawWave(canvas, clip);
+  waveCache.set(clip.id, { canvas, signature });
+  return canvas;
+}
+function drawWave(canvas, clip) {
+  const length = duration(clip);
+  canvas.width = Math.min(1600, length, Math.max(1, Math.ceil(length / RATE * scale)));
+  canvas.height = 62;
+  const g = canvas.getContext('2d');
+  const source = sources.get(clip.source);
+  g.strokeStyle = source ? '#3975a5' : '#929ba5';
+  g.beginPath();
+  for (let x = 0; x < canvas.width; x++) {
+    const first = clip.start + Math.floor(x * length / canvas.width);
+    const last = clip.start + Math.floor((x + 1) * length / canvas.width);
+    const [lo, hi] = source ? extrema(source, first, last) : [0, 0];
+    g.moveTo(x + .5, 31 - clamp(hi * clip.gain, -1, 1) * 29);
+    g.lineTo(x + .5, 31 - clamp(lo * clip.gain, -1, 1) * 29 + .5);
+  }
+  g.stroke();
+}
+function extrema(source, start, end) {
+  let lo = 0, hi = 0;
+  while (start < end) {
+    if (start % 128 === 0 && start + 128 <= end) {
+      const block = start / 128 * 2;
+      lo = Math.min(lo, source.peaks[block]);
+      hi = Math.max(hi, source.peaks[block + 1]);
+      start += 128;
+    } else {
+      const value = source.mono[start++];
+      lo = Math.min(lo, value);
+      hi = Math.max(hi, value);
+    }
+  }
+  return [lo, hi];
+}
+function renderTimeline(scrollTo) {
+  const track = $('track');
+  track.querySelectorAll('.clip,.head,.timeline-gap').forEach(element => element.remove());
+  const ids = new Set(clips.map(clip => clip.id));
+  for (const id of waveCache.keys()) if (!ids.has(id)) waveCache.delete(id);
+  const width = Math.max($('scroll').clientWidth, total() / RATE * scale + 16);
+  track.style.width = width + 'px';
+  let gapStart = 0;
+  function drawGap(end) {
+    if (end <= gapStart) return;
+    const gap = document.createElement('div');
+    const width = (end - gapStart) / RATE * scale;
+    gap.className = 'timeline-gap';
+    gap.style.left = gapStart / RATE * scale + 'px';
+    gap.style.width = width + 'px';
+    L.bind(gap, "title", () => t("editor.130") + clock(end - gapStart, 3));
+    if (width >= 86) { L.bind(gap, "textContent", () => gap.title); gap.style.padding = '6px'; }
+    track.append(gap);
+  }
+  clips.forEach((clip, index) => {
+    drawGap(clip.position);
+    gapStart = endAt(clip);
+    const element = document.createElement('div');
+    element.className = 'clip' + (clip.source ? '' : ' silent') + ((groupIds.size ? groupIds.has(clip.id) : index === selected) ? ' sel' : '');
+    element.style.left = clip.position / RATE * scale + 'px';
+    element.style.width = Math.max(3, duration(clip) / RATE * scale) + 'px';
+    L.bind(element, "title", () => clip.name + ' · ' + clock(duration(clip), 3));
+    L.bind(element, "@aria-description", () => t("editor.131"));
+    element.tabIndex = busy ? -1 : 0;
+    L.bind(element, "@aria-label", () => clip.name + '，' + clock(duration(clip), 3));
+    const label = document.createElement('span');
+    L.bind(label, "title", () => t("editor.132"));
+    L.bind(label, "textContent", () => element.title);
+    element.append(label);
+    track.append(element);
+    clipExtras(element, clip, index);
+  });
+  drawGap(total());
+  const head = document.createElement('div');
+  head.className = 'head';
+  const grip = document.createElement('div');
+  grip.className = 'head-grip';
+  L.bind(grip, "title", () => t("term.179"));
+  head.append(grip);
+  track.append(head);
+  installPlayheadDrag(grip);
+  if (scrollTo !== undefined) $('scroll').scrollLeft = scrollTo;
+  renderVisibleTimeline();
+  updateTime();
+}
+function render() {
+  reconcileSelection();
+  renderTimeline();
+  renderInspector();
+  for (const id of ['left', 'right', 'duplicate', 'split', 'remove', 'ripple', 'single']) $(id).disabled = busy || !clips[selected];
+  $('split').disabled = busy || groupIds.size > 1 || !canSplit(selectAt(cursor));
+  $('left').disabled ||= selected === 0 || groupIds.size > 1;
+  $('right').disabled ||= selected === clips.length - 1 || groupIds.size > 1;
+  $('single').disabled ||= groupIds.size > 1;
+  $('preview').disabled = busy || !total();
+  $('normalizeResult').hidden = true;
+  for (const scope of ['selected', 'all']) {
+    const button = $(scope === 'selected' ? 'normalizeSelected' : 'normalizeAll');
+    const count = normalizationClips(scope).length;
+    L.bind(button, "textContent", () => t('count.normaliseButton', { label: normalizationLabel(scope), count }));
+    button.disabled = busy || !count;
+  }
+  $('tail').value = clock(tailFrames, 3);
+  $('lengthMode').value = fixedFrames === null ? 'auto' : 'fixed';
+  $('tailLabel').hidden = fixedFrames !== null;
+  $('fixedLabel').hidden = fixedFrames === null;
+  $('fixedLength').value = fixedFrames === null ? '' : clock(fixedFrames, 3);
+  L.bind($('lengthSummary'), "textContent", () => t("editor.134") + clock(contentEnd(), 3) + ' ／ ' +
+    (fixedFrames === null ? t("editor.135") + clock(tailFrames, 3) + ' ／ ' : '') + t("editor.136") + clock(total(), 3));
+  $('alignEnd').disabled = busy || !selection().some(clip => clip.source);
+  for (const id of ['lengthMode', 'fixedLength', 'zoomOut', 'zoomIn', 'goStart', 'goEnd', 'goCursor', 'goTime', 'goTo']) $(id).disabled = busy;
+  $('save').disabled = busy;
+  $('reviewDownloads').disabled = busy;
+  renderHistoryControls();
+  for (const id of ['import', 'insertAudio', 'silence', 'open', 'clear', 'zoom', 'fit', 'seconds', 'newProject', 'renameProject', 'tail', 'snap']) $(id).disabled = busy;
+  renderProjectName();
+  renderCapacity();
+  redrawExtra();
+  updateExportControls();
+}
+function renderHistoryControls() {
+  for (const [id, stack, label, keys] of [
+    ['undo', history, "term.111", 'Ctrl + Z'], ['redo', redo, "term.112", 'Ctrl + Y ／ Ctrl + Shift + Z']
+  ]) {
+    const button = $(id);
+    button.disabled = busy || !stack.length;
+    L.bind(button, "title", () => t(label) + (stack.length ? '：' + t(stack.at(-1).action) : '') + '（' + keys + '）');
+  }
+}
+function updateTime() {
+  $('track').querySelector('.head').style.left = cursor / RATE * scale + 'px';
+  const durationText = clock(total());
+  L.bind($('total'), "textContent", () => t("editor.137") + clock(cursor) + t("editor.138") + durationText);
+  L.bind($('exportTotal'), "textContent", () => t("editor.136") + durationText);
+  $('split').disabled = busy || groupIds.size > 1 || !canSplit(selectAt(cursor));
+  const menuSplit = $('clipMenu').querySelector('[data-split]');
+  if (menuSplit && !$('clipMenu').hidden) menuSplit.disabled = !canSplit(selected, true);
+}
+function renderInspector() {
+  $('inspector').replaceChildren();
+  const items = selection();
+  if (items.length > 1) {
+    const audio = items.filter(clip => clip.source);
+    const summary = document.createElement('p');
+    const gain = audio.length ? audio[0].gain : null;
+    const gainText = gain === null ? t("editor.139") :
+      audio.every(clip => clip.gain === gain) ? +(gain * 100).toFixed(3) + '%' : t("editor.140");
+    L.bind(summary, "textContent", () => t('count.selectedClips', { count: items.length }, items.length) + ' · ' + clock(items[0].position, 3) +
+      t("editor.126") + clock(endAt(items.at(-1)), 3) + ' · ' + gainText);
+    $('inspector').append(summary);
+    if (audio.length) {
+      field(() => t("editor.143"), '', value => applyGroupGain(value, false), [0, 800]);
+      field(() => t("editor.144"), '', value => applyGroupGain(value, true), [-100, 700]);
+    }
+    return;
+  }
+  const clip = clips[selected];
+  if (!clip) {
+    L.bind($('inspector'), "textContent", () => t("editor.145"));
+    return;
+  }
+  field(() => t("term.30"), clip.name, value => {
+    const name = cleanName(value).trim();
+    if (!validText(name) || !name) { renderInspector(); return status(() => t("editor.146")); }
+    if (name !== clip.name) edit("editor.147", () => { clip.name = name; });
+  });
+  const timing = document.createElement('small');
+  L.bind(timing, "textContent", () => t("editor.148") + clock(endAt(clip), 3) + t("editor.149") + clock(duration(clip), 3));
+  $('inspector').append(timing);
+  if (clip.source) {
+    const max = sources.get(clip.source).mono.length / RATE;
+    field(() => t("editor.150"), clip.start / RATE, value => setCut(clip, 'start', value), [0, max]);
+    field(() => t("editor.151"), clip.end / RATE, value => setCut(clip, 'end', value), [0, max]);
+    field(() => t("editor.152"), +(clip.gain * 100).toFixed(3), value => {
+      if (value / 100 !== clip.gain) edit("editor.153", () => { clip.gain = value / 100; });
+    }, [0, 800]);
+  } else {
+    field(() => t("term.95"), duration(clip) / RATE, value => {
+      const length = frame(value);
+      if (!canPlace(clip, clip.position, length)) {
+        status(() => t("editor.154"));
+        render();
+      } else if (length !== duration(clip)) edit("editor.155", () => { clip.start = 0; clip.end = length; });
+    }, [Math.min(.1, duration(clip) / RATE), 3600]);
+  }
+  field(() => t("editor.156"), clock(clip.position, 3), value => {
+    if (value === clock(clip.position, 3)) return;
+    const position = parsePosition(value);
+    if (!Number.isSafeInteger(position)) status(() => t("editor.157"));
+    else if (placeClip(clip, position)) return;
+    render();
+  });
+}
+const megabytes = bytes => (bytes / MB).toFixed(1) + ' MB';
+function referencedIds(items = clips) {
+  return new Set(items.map(clip => clip.source).filter(Boolean));
+}
+function sourceUsage(map, ids = map.keys()) {
+  const result = { count: 0, raw: 0, decoded: 0, largest: 0 };
+  for (const id of ids) {
+    const asset = map.get(id);
+    if (!asset) continue;
+    result.count++;
+    result.raw += asset.raw.size;
+    result.largest = Math.max(result.largest, asset.raw.size);
+    result.decoded += asset.mono.byteLength + asset.peaks.byteLength;
+  }
+  return result;
+}
+function renderCapacity() {
+  const current = sourceUsage(sources, referencedIds());
+  const held = sourceUsage(sources);
+  const levels = [
+    [total(), LIMIT], [current.count, CAPACITY.sourceCount], [current.raw, CAPACITY.rawBytes],
+    [current.largest, CAPACITY.fileBytes], [clips.length, CAPACITY.clipCount],
+    [held.count, CAPACITY.retainedSources], [held.raw, CAPACITY.retainedRawBytes],
+    [held.decoded, CAPACITY.retainedDecodedBytes]
+  ];
+  const level = Math.max(...levels.map(([value, limit]) => value / limit));
+  const label = $('capacityState');
+  L.bind(label, "textContent", () => level >= 1 ? t("term.135") : level >= CAPACITY.warning ? t("term.134") : t("term.142"));
+  label.dataset.level = level >= 1 ? 'full' : level >= CAPACITY.warning ? 'warning' : 'normal';
+  const descriptions = [
+    () => t("editor.158") + clock(total()) + ' ／ ' + clock(LIMIT),
+    () => t("editor.159") + current.count + ' ／ ' + CAPACITY.sourceCount + t("editor.160"),
+    () => t("editor.161") + megabytes(current.raw) + ' ／ ' + megabytes(CAPACITY.rawBytes),
+    () => t("editor.162") + clips.length + ' ／ ' + CAPACITY.clipCount + t("editor.160"),
+    () => t("editor.163") + megabytes(held.decoded) + ' ／ ' + megabytes(CAPACITY.retainedDecodedBytes),
+    () => t("editor.164") + megabytes(held.raw - current.raw) +
+      t("editor.165") + megabytes(held.decoded - current.decoded)
+  ];
+  const rows = descriptions.map(text => {
+    const p = document.createElement('p');
+    L.bind(p, "textContent", () => text());
+    return p;
+  });
+  $('capacityDetails').replaceChildren(...rows);
+}
+function checkFileSize(size, limit) {
+  if (!Number.isSafeInteger(size) || size <= 0) throw L.error(() => t("editor.166"));
+  if (size > limit) throw L.error(() => t("editor.167") + megabytes(limit) + t("editor.168"));
+}
+function audioKind(bytes) {
+  const text = (i, n) => String.fromCharCode(...bytes.subarray(i, i + n));
+  const head = text(0, 4);
+  if ((head === 'RIFF' || head === 'RF64') && text(8, 4) === 'WAVE') return 'wav';
+  if (text(0, 3) === 'ID3' || mp3Frame(bytes, 0)) return 'mp3';
+  if (bytes[0] === 255 && (bytes[1] & 224) === 224 && ((bytes[1] >> 1) & 3)) return 'container';
+  if (head === 'fLaC' || head === 'OggS' || head === '.snd' || head === 'ADIF' ||
+      (head === 'FORM' && ['AIFF', 'AIFC'].includes(text(8, 4))) ||
+      ['ftyp', 'moov', 'mdat'].includes(text(4, 4)) ||
+      (bytes[0] === 255 && (bytes[1] & 246) === 240) ||
+      (bytes[0] === 26 && bytes[1] === 69 && bytes[2] === 223 && bytes[3] === 163) ||
+      (bytes[0] === 48 && bytes[1] === 38 && bytes[2] === 178 && bytes[3] === 117)) return 'container';
+  throw L.error(() => t("editor.169"));
+}
+const MPEG1_RATES = [0, 32, 40, 48, 56, 64, 80, 96, 112, 128, 160, 192, 224, 256, 320];
+const MPEG2_RATES = [0, 8, 16, 24, 32, 40, 48, 56, 64, 80, 96, 112, 128, 144, 160];
+function mp3Frame(bytes, offset) {
+  if (offset + 4 > bytes.length || bytes[offset] !== 255) return null;
+  const control = bytes[offset + 1], rates = bytes[offset + 2];
+  const version = (control >> 3) & 3, layer = (control >> 1) & 3;
+  if ((control & 224) !== 224 || version === 1 || layer !== 1) return null;
+  const frequency = [44100, 48000, 32000][(rates >> 2) & 3] / (version === 3 ? 1 : version === 2 ? 2 : 4);
+  const kbps = (version === 3 ? MPEG1_RATES : MPEG2_RATES)[rates >> 4];
+  if (!frequency || !kbps) return null;
+  return { frequency, channels: (bytes[offset + 3] >> 6) === 3 ? 1 : 2,
+    samples: version === 3 ? 1152 : 576,
+    size: Math.floor((version === 3 ? 144000 : 72000) * kbps / frequency) + ((rates >> 1) & 1) };
+}
+function mp3Info(bytes) {
+  let offset = 0;
+  if (bytes[0] === 73 && bytes[1] === 68 && bytes[2] === 51) {
+    if (bytes.length < 10 || bytes.subarray(6, 10).some(n => n > 127)) return null;
+    offset = 10 + (bytes[6] << 21) + (bytes[7] << 14) + (bytes[8] << 7) + bytes[9];
+    if (bytes[3] === 4 && bytes[5] & 16) offset += 10;
+  }
+  const first = mp3Frame(bytes, offset);
+  if (!first) return null;
+  let samples = 0;
+  while (offset < bytes.length) {
+    if (bytes.length - offset === 128 && bytes[offset] === 84 && bytes[offset + 1] === 65 && bytes[offset + 2] === 71) break;
+    const next = mp3Frame(bytes, offset);
+    if (!next || next.frequency !== first.frequency || next.channels !== first.channels || offset + next.size > bytes.length) return null;
+    samples += next.samples;
+    offset += next.size;
+  }
+  return { frames: frame(samples / first.frequency), channels: first.channels, frequency: first.frequency };
+}
+function wavInfo(bytes, fileSize) {
+  const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+  let format;
+  for (let i = 12; i + 8 <= bytes.length;) {
+    const kind = view.getUint32(i), size = view.getUint32(i + 4, true);
+    if (kind === 0x666d7420 && size >= 16 && i + 24 <= bytes.length) {
+      const tag = view.getUint16(i + 8, true);
+      if (tag !== 1 && tag !== 3) return null;
+      format = { channels: view.getUint16(i + 10, true), frequency: view.getUint32(i + 12, true),
+        alignment: view.getUint16(i + 20, true) };
+    }
+    if (kind === 0x64617461 && format && format.frequency && format.alignment && i + 8 + size <= fileSize) {
+      return { ...format, frames: frame(size / format.alignment / format.frequency) };
+    }
+    i += 8 + size + (size & 1);
+  }
+  return null;
+}
+function checkDecoded(frames, channels, budget) {
+  const pcmBytes = frames * channels * 4;
+  const retainedBytes = frames * 4 + 8 * Math.ceil(frames / 128);
+  if (!Number.isSafeInteger(frames) || frames <= 0 || frames > LIMIT || frames > budget.frames) {
+    throw L.error(() => t("editor.170"));
+  }
+  if (!Number.isInteger(channels) || channels < 1 || channels > CAPACITY.sourceChannels) {
+    throw L.error(() => t("editor.171"));
+  }
+  if (pcmBytes > CAPACITY.sourceDecodedBytes || retainedBytes > budget.retained ||
+      pcmBytes + (channels > 1 ? frames * 4 : 0) + 8 * Math.ceil(frames / 128) > budget.working) {
+    throw L.error(() => t("editor.172"));
+  }
+}
+async function decodeSource(raw, original, kind, budget) {
+  if (kind === 'mp3') {
+    const info = mp3Info(new Uint8Array(raw));
+    // Encoder delay and padding can be removed by browsers. Check the exact result after decode.
+    if (info && info.frames > RATE / 10) {
+      checkDecoded(info.frames - RATE / 10, info.channels, budget);
+    }
+  }
+  const decoder = new OfflineAudioContext(1, 1, RATE);
+  let buffer;
+  try { buffer = await decoder.decodeAudioData(raw); }
+  catch (error) {
+    if (error instanceof RangeError || error.name === 'QuotaExceededError') {
+      throw L.error(() => t("editor.173"));
+    }
+    throw L.error(() => t("editor.174"));
+  }
+  if (buffer.sampleRate !== RATE) throw L.error(() => t("editor.175"));
+  checkDecoded(buffer.length, buffer.numberOfChannels, budget);
+  const channels = Array.from({ length: buffer.numberOfChannels }, (_, index) => buffer.getChannelData(index));
+  const mono = channels.length === 1 ? channels[0] : new Float32Array(buffer.length);
+  const peaks = new Float32Array(Math.ceil(mono.length / 128) * 2);
+  for (let i = 0; i < mono.length; i++) {
+    if (channels.length > 1) {
+      let sum = 0;
+      for (const channel of channels) sum += channel[i];
+      mono[i] = sum / channels.length;
+    }
+    const block = Math.floor(i / 128) * 2;
+    peaks[block] = Math.min(peaks[block], mono[i]);
+    peaks[block + 1] = Math.max(peaks[block + 1], mono[i]);
+  }
+  return { raw: original, mono, peaks };
+}
+let insertAt = null;
+function askForRecording(position) {
+  if (busy || projectFlow) return;
+  if (clips.some(clip => clip.position < position && position < endAt(clip))) {
+    status(() => t("editor.176"));
+    return;
+  }
+  insertAt = position;
+  $('insertFiles').click();
+}
+function insertionGeometry(position, length) {
+  const previousEnd = contentEnd();
+  const shiftedEnd = clips.some(clip => clip.position >= position) ? previousEnd + length : previousEnd;
+  const needed = Math.max(shiftedEnd, position + length);
+  const nextTail = fixedFrames === null ? Math.min(tailFrames, total() - position) : 0;
+  return { needed, nextTail };
+}
+function shiftAfter(position, length) {
+  for (const clip of clips) if (clip.position >= position) clip.position += length;
+}
+async function confirmRecordingInsert(position, length, added, errors) {
+  const { needed, nextTail } = insertionGeometry(position, length);
+  if (needed + nextTail > LIMIT) throw L.error(() => t("editor.177"));
+  const extension = fixedFrames === null ? 0 : Math.max(0, needed - fixedFrames);
+  const newLength = fixedFrames === null ? needed + nextTail : fixedFrames + extension;
+  const order = $('insertOrder');
+  for (const clip of added) {
+    const row = document.createElement('li');
+    L.bind(row, "textContent", () => clip.name + ' · ' + clock(duration(clip), 3));
+    order.append(row);
+  }
+  L.bind($('insertSummary'), "textContent", () => t('notice.insertSummary', {position:clock(position,3),count:added.length,length:clock(length,3)},added.length) +
+    (extension ? t("editor.182") + clock(fixedFrames, 3) + t("editor.183") +
+      clock(newLength, 3) + t("editor.184") + clock(extension, 3) + '。' : ''));
+  L.bind($('insertErrors'), "textContent", () => errors.length ? t("editor.185") + errors.map(read => read()).join('\n') + t("editor.186") : '');
+  L.bind($('confirmInsert'), "textContent", () => extension ? t("editor.187") : t("term.24"));
+  let choice;
+  try {
+    const decision = choose($('insertDialog'));
+    $('insertDialog').querySelector('[value="cancel"]').focus();
+    choice = await decision;
+  } finally {
+    order.replaceChildren();
+    L.bind($('insertSummary'), "textContent", () => '');
+    L.bind($('insertErrors'), "textContent", () => '');
+  }
+  if (choice !== 'confirm' || pendingSessionEnd) return null;
+  return { nextTail, extension };
+}
+async function load(files, insertion = null) {
+  if (busy || !files.length) return;
+  startTask("editor.188");
+  const errors = [], added = [], warnings = [];
+  const current = sourceUsage(sources, referencedIds());
+  const held = sourceUsage(sources);
+  const working = new Map();
+  let position = insertion ?? contentEnd(), plan = null;
+  try {
+    for (const file of files) {
+      try {
+        checkFileSize(file.size, CAPACITY.fileBytes);
+        if (clips.length + added.length >= CAPACITY.clipCount) throw L.error(() => t("editor.189") + CAPACITY.clipCount + t("editor.190"));
+        if (current.count + added.length >= CAPACITY.sourceCount) throw L.error(() => t("editor.191") + CAPACITY.sourceCount + t("editor.190"));
+        if (current.raw + file.size > CAPACITY.rawBytes) throw L.error(() => t("editor.192") + megabytes(CAPACITY.rawBytes) + '。');
+        if (held.count >= CAPACITY.retainedSources || held.raw + file.size > CAPACITY.retainedRawBytes) {
+          throw L.error(() => t("editor.193"));
+        }
+        const budget = { frames: insertion === null ? editingLimit() - position - tailFrames : LIMIT,
+          retained: CAPACITY.retainedDecodedBytes - held.decoded, working: CAPACITY.workingDecodedBytes - held.decoded };
+        if (budget.frames <= 0) throw L.error(() => t("editor.194"));
+        const header = new Uint8Array(await file.slice(0, CAPACITY.probeBytes).arrayBuffer());
+        const kind = audioKind(header);
+        if (kind === 'wav') {
+          const info = wavInfo(header, file.size);
+          if (info && info.frames > 1) checkDecoded(info.frames - 1, info.channels, budget);
+        }
+        const source = await decodeSource(await file.arrayBuffer(), file, kind, budget);
+        let id;
+        do { id = 's' + (++serial); } while (sources.has(id) || working.has(id));
+        working.set(id, source);
+        added.push({ id: newClipId(), position, source: id, name: cleanName(file.name) || t("term.104"), start: 0, end: source.mono.length, gain: 1 });
+        position += source.mono.length;
+        current.raw += file.size;
+        held.count++;
+        held.raw += file.size;
+        held.decoded += source.mono.byteLength + source.peaks.byteLength;
+        if (file.size >= CAPACITY.fileBytes * CAPACITY.warning) warnings.push(cleanName(file.name));
+      } catch (error) { const fileName = cleanName(file.name); errors.push(() => t('notice.importFileError', {name: fileName, reason: explainError(error)})); }
+    }
+    if (insertion !== null && added.length && !pendingSessionEnd) {
+      plan = await confirmRecordingInsert(insertion, position - insertion, added, errors);
+    }
+  } catch (error) {
+    errors.push(() => explainError(error));
+  } finally {
+    busy = false;
+    $('files').value = $('insertFiles').value = '';
+    if (added.length && (insertion === null || plan)) edit(insertion === null ? "editor.195" : "term.24", () => {
+      if (plan) {
+        shiftAfter(insertion, position - insertion);
+        tailFrames = plan.nextTail;
+        if (fixedFrames !== null) fixedFrames += plan.extension;
+      }
+      for (const [id, source] of working) sources.set(id, source);
+      clips.push(...added);
+      clips.sort(timelineOrder);
+      setSelection([plan ? added[0] : clips.at(-1)]);
+      cursor = offset(selected);
+    });
+    else render();
+    if (plan) showCursor();
+    const importedNames = added.length && (insertion === null || plan) ? added.map(clip => clip.name) : [];
+    status(() => {
+      const results = [];
+      const separator = t('list.fileSeparator');
+      if (importedNames.length) {
+        results.push(t('count.imported', {count: importedNames.length, names: importedNames.join(separator)}, importedNames.length));
+      }
+      if (warnings.length) results.push(t('editor.198', {names: warnings.join(separator)}));
+      if (errors.length) results.push(t("editor.199") + errors.map(read => read()).join('\n') + t("editor.200"));
+      return results.join('\n') || t("editor.201");
+    });
+    activeTask = undefined;
+    startQueuedSessionEnd();
+  }
+}
+function addSilence(seconds, target) {
+  if (clips.length >= CAPACITY.clipCount) return status(() => t("editor.202"));
+  if (!Number.isFinite(seconds) || frame(seconds) < MIN_SILENCE || seconds < .1 || seconds > 3600) {
+    status(() => t("editor.203"));
+    return;
+  }
+  const length = frame(seconds);
+  const requested = target ?? cursor;
+  // Exact boundaries stay at the requested frame. Only a strict interior moves to the clip end.
+  const anchor = clips.find(clip => clip.position < requested && requested < endAt(clip));
+  const position = anchor ? endAt(anchor) : requested;
+  if (clips.some(clip => clip.position < position && position < endAt(clip))) return status(() => insertMoveHint());
+  const { needed, nextTail } = insertionGeometry(position, length);
+  if (needed + nextTail > editingLimit()) return status(() => t("editor.204"));
+  edit("term.93", () => {
+    shiftAfter(position, length);
+    tailFrames = nextTail;
+    const clip = { id: newClipId(), position, name: t("editor.205"), start: 0, end: length, gain: 1 };
+    clips.push(clip);
+    clips.sort(timelineOrder);
+    setSelection([clip]);
+    cursor = position;
+  });
+}
+function move(direction) {
+  if (groupIds.size > 1) return;
+  const index = selected + direction;
+  if (!clips[selected] || !clips[index]) return;
+  edit("editor.206", () => {
+    const left = Math.min(selected, index);
+    const first = clips[left], second = clips[left + 1];
+    const gap = second.position - endAt(first);
+    second.position = first.position;
+    first.position = endAt(second) + gap;
+    clips[left] = second;
+    clips[left + 1] = first;
+    selected = index;
+    cursor = offset(selected);
+  });
+}
+function duplicateClip() {
+  const items = selection();
+  if (!items.length) return;
+  if (clips.length + items.length > CAPACITY.clipCount) return status(() => t("editor.207"));
+  const start = items[0].position, length = endAt(items.at(-1)) - start;
+  let position = endAt(items.at(-1));
+  for (const next of clips) {
+    if (endAt(next) <= position) continue;
+    if (position + length <= next.position) break;
+    position = endAt(next);
+  }
+  if (position + length + tailFrames > editingLimit()) return status(() => t("editor.208"));
+  edit("editor.209", () => {
+    const copies = items.map(clip => ({ ...clip, id: newClipId(), position: position + clip.position - start }));
+    clips = [...clips, ...copies].sort(timelineOrder);
+    setSelection(copies);
+    cursor = position;
+  });
+}
+function deleteClip(ripple = false) {
+  const items = new Set(selection());
+  if (!items.size) return;
+  edit(ripple ? "editor.210" : "editor.211", () => {
+    const primary = selected;
+    let removed = 0;
+    clips = clips.filter(clip => {
+      if (items.has(clip)) { removed += duration(clip); return false; }
+      if (ripple) clip.position -= removed;
+      return true;
+    });
+    const next = clips[Math.min(primary, clips.length - 1)];
+    setSelection(next ? [next] : []);
+    cursor = Math.min(cursor, total());
+  });
+}
+function applyGroupGain(value, relative) {
+  const audio = selection().filter(clip => clip.source);
+  const gains = audio.map(clip => relative ? clip.gain * (1 + value / 100) : value / 100);
+  if (!gains.length || gains.some(gain => !Number.isFinite(gain) || gain < 0 || gain > 8)) {
+    renderInspector();
+    return status(() => t("editor.212"));
+  }
+  edit("editor.213", () => audio.forEach((clip, i) => { clip.gain = gains[i]; }));
+}
+function canSplit(index, audioOnly = false) {
+  const clip = clips[index];
+  if (groupIds.size > 1 || !clip || (audioOnly && !clip.source)) return false;
+  const start = offset(index);
+  return cursor > start && cursor < start + duration(clip);
+}
+function split(index = selectAt(cursor), audioOnly = false) {
+  if (clips.length >= CAPACITY.clipCount) return status(() => t("editor.202"));
+  if (busy || !canSplit(index, audioOnly)) {
+    return status(() => t("editor.214"));
+  }
+  const clip = clips[index];
+  if (!clip) { render(); return status(() => t("editor.215")); }
+  const point = clip.start + cursor - offset(index);
+  edit("editor.216", () => {
+    clips.splice(index + 1, 0, { ...clip, id: newClipId(), start: point, position: cursor });
+    clip.end = point;
+    selected = index + 1;
+  });
+}
+function normalizationClips(scope) {
+  return (scope === 'selected' ? selection() : clips).filter(clip => sources.has(clip.source));
+}
+function normalizationLabel(scope) {
+  return scope === 'selected' ? t("term.62") : t("term.63");
+}
+async function normalize(scope) {
+  await runProjectFlow(async () => {
+    const items = normalizationClips(scope);
+    if (!items.length) return;
+    const label = () => normalizationLabel(scope);
+    L.bind($('normalizeScope'), "textContent", () => t('notice.normaliseScope', {label:label(),count:items.length},items.length));
+    if (await choose($('normalizeDialog')) !== 'confirm') return;
+    const gains = [];
+    let limited = 0;
+    for (const clip of items) {
+      const source = sources.get(clip.source);
+      let sum = 0, count = 0;
+      for (let i = clip.start; i < clip.end; i++) {
+        const sample = source.mono[i];
+        if (Math.abs(sample) > .003) { sum += sample * sample; count++; }
+      }
+      if (!count) continue;
+      const [lo, hi] = extrema(source, clip.start, clip.end);
+      const target = .14 / Math.sqrt(sum / count);
+      const gain = Math.min(8, target, .95 / Math.max(-lo, hi));
+      if (gain < target) limited++;
+      if (gain !== clip.gain) gains.push([clip, gain]);
+    }
+    if (gains.length) edit(scope === 'selected' ? "term.62" : "term.63", () => {
+      for (const [clip, gain] of gains) clip.gain = gain;
+    });
+    const result = () => t('notice.normaliseResult', { label: label(), count: items.length, adjusted: gains.length, same: items.length - gains.length, limited });
+    L.bind($('normalizeResult'), "textContent", () => result());
+    $('normalizeResult').hidden = false;
+    status(result);
+  });
+}
+function outputPeak(seq) {
+  let peak = 0;
+  for (const clip of seq) {
+    if (!clip.source) continue;
+    const [lo, hi] = extrema(sources.get(clip.source), clip.start, clip.end);
+    peak = Math.max(peak, Math.max(-lo, hi) * clip.gain);
+  }
+  return peak;
+}
+function outputLength(seq) {
+  const length = seq.reduce((sum, clip) => sum + duration(clip), 0);
+  if (length > LIMIT) throw L.error(() => t("editor.223"));
+  return length;
+}
+// WAV 和 MP3 使用同一批有正負號的 16 位元取樣。每次只轉換一小段。
+async function renderPCM(seq, length, write, signal) {
+  const block = new Int16Array(1152 * 8);
+  let used = 0, processed = 0, lastYield = performance.now();
+  for (const clip of seq) {
+    const mono = sources.get(clip.source)?.mono;
+    for (let i = clip.start; i < clip.end;) {
+      const count = Math.min(block.length - used, clip.end - i);
+      const next = used + count;
+      if (mono) {
+        for (let p = used; p < next; p++) {
+          const sample = clamp(mono[i + p - used] * clip.gain, -1, 1);
+          block[p] = sample * (sample < 0 ? 32768 : 32767);
+        }
+      } else block.fill(0, used, next);
+      i += count;
+      used = next;
+      if (used !== block.length) continue;
+      signal?.throwIfAborted();
+      processed += used;
+      write(block, processed, length);
+      used = 0;
+      if (performance.now() - lastYield >= 24) {
+        await new Promise(resolve => setTimeout(resolve, 0));
+        lastYield = performance.now();
+      }
+    }
+  }
+  signal?.throwIfAborted();
+  if (used) write(block.subarray(0, used), length, length);
+}
+async function makeWav(seq) {
+  const length = outputLength(seq);
+  const header = new ArrayBuffer(44), view = new DataView(header);
+  for (const [position, text] of [[0, 'RIFF'], [8, 'WAVE'], [12, 'fmt '], [36, 'data']]) {
+    for (let i = 0; i < text.length; i++) view.setUint8(position + i, text.charCodeAt(i));
+  }
+  view.setUint32(4, 36 + length * 2, true);
+  view.setUint32(16, 16, true);
+  view.setUint16(20, 1, true);
+  view.setUint16(22, 1, true);
+  view.setUint32(24, RATE, true);
+  view.setUint32(28, RATE * 2, true);
+  view.setUint16(32, 2, true);
+  view.setUint16(34, 16, true);
+  view.setUint32(40, length * 2, true);
+  const parts = [header];
+  const chunk = new Uint8Array(1152 * 8 * 2 * 32);
+  const samplesView = new DataView(chunk.buffer);
+  let used = 0;
+  function flush() {
+    if (!used) return;
+    // A Blob snapshots this short block so the next block can reuse the buffer.
+    parts.push(new Blob([chunk.subarray(0, used)]));
+    used = 0;
+  }
+  await renderPCM(seq, length, samples => {
+    for (const sample of samples) {
+      samplesView.setInt16(used, sample, true);
+      used += 2;
+    }
+    if (used === chunk.length) flush();
+  });
+  flush();
+  return new Blob(parts, { type: 'audio/wav' });
+}
+function bitrate() { return Number($('bitrate').value); }
+function encoderAvailable() { return typeof globalThis.lamejs?.Mp3Encoder === 'function'; }
+function updateExportControls() {
+  $('exportAudio').disabled = busy || !total();
+  $('cancelMp3').hidden = !mp3Job;
+}
+function updateExportDialog() {
+  const format = $('exportFormat').value;
+  const mp3 = format === 'mp3';
+  const bytes = mp3 ? total() / RATE * bitrate() * 125 : 44 + total() * 2;
+  const available = encoderAvailable();
+  L.bind($('exportDuration'), "textContent", () => clock(total(), 3));
+  L.bind($('exportFilename'), "textContent", () => downloadName(format, $('exportName').value));
+  L.bind($('exportSize'), "textContent", () => bytes >= 1000000 ? (bytes / 1000000).toFixed(2) + ' MB' : (bytes / 1000).toFixed(1) + ' KB');
+  $('exportQuality').hidden = !mp3;
+  $('bitrate').disabled = !mp3 || !available;
+  $('exportEncoderNotice').hidden = !mp3 || available;
+  L.bind($('confirmExport'), "textContent", () => mp3 ? t("editor.92") : t("editor.224"));
+  $('confirmExport').disabled = busy || !total() || (mp3 && !available);
+}
+async function makeMp3(seq, job) {
+  const length = outputLength(seq);
+  const encoder = new globalThis.lamejs.Mp3Encoder(1, RATE, bitrate());
+  const parts = [];
+  let percent = -1;
+  await renderPCM(seq, length, (samples, processed) => {
+    const bytes = encoder.encodeBuffer(samples);
+    if (bytes.length) parts.push(bytes);
+    const progress = Math.min(99, Math.floor(processed / length * 100));
+    if (progress !== percent) {
+      percent = progress;
+      status(() => t('notice.exportProgress', { percent: progress }));
+    }
+  }, job.signal);
+  job.signal.throwIfAborted();
+  parts.push(encoder.flush());
+  return new Blob(parts, { type: 'audio/mpeg' });
+}
+function cleanName(value) {
+  return value.toWellFormed()
+    .replace(/[\p{Bidi_Control}\p{Cc}\u00ad\u034f\u061c\u180e\u200b\u200e\u200f\u2028\u2029\u2060-\u206f\ufeff\ufff9-\ufffb\u{e0000}-\u{e007f}]/gu, '');
+}
+function displayProjectName(value) {
+  return typeof value === 'string' && cleanName(value).trim() || defaultProjectName();
+}
+// Only an unnamed, unsaved blank project follows the interface language.
+function currentProjectName() {
+  return systemProjectName && !clips.length && !tailFrames && fixedFrames === null ? defaultProjectName() : projectName;
+}
+function downloadName(extension, name = currentProjectName()) {
+  let base = (cleanName(name).trim() || cleanName(projectName)).replace(/[<>:"/\\|?*：\u2044\u2215\u29f8\uff0f\uff3c]/g, '_');
+  base = base.trim().replace(/^[.\s]+|[.\s]+$/g, '');
+  // Strip known audio, project and executable suffixes while retaining descriptive dots.
+  base = base.replace(/(?:\.(?:listen|json|mp3|wav|wave|m4a|aac|ogg|flac|wma|aiff?|opus|mp4|webm|exe|com|bat|cmd|ps1|js|vbs|msi|lnk|scr|html?|svg)[.\s]*)+$/i, '');
+  base = base.slice(0, 120).replace(/[\uD800-\uDBFF]$/, '').replace(/[.\s]+$/, '') || defaultProjectName();
+  if (/^(?:con|prn|aux|nul|conin\$|conout\$|(?:com|lpt)[1-9¹²³])\s*(?:\.|$)/i.test(base)) base = '_' + base;
+  return base + '.' + extension;
+}
+function renderProjectName() {
+  L.bind($('projectName'), "textContent", currentProjectName);
+  L.bind($('projectName'), "title", currentProjectName);
+  const isDirty = dirty();
+  const readSaveState = () => { let saveState = isDirty ? t("editor.226") :
+    confirmedRevisions.has(revision) ? t("editor.227") : t("editor.228");
+  if (pendingDownloads.size) saveState += t("editor.229");
+    return saveState; };
+  L.bind($('projectState'), "textContent", () => readSaveState());
+  $('projectState').dataset.dirty = String(isDirty);
+  $('reviewDownloads').hidden = !pendingDownloads.size;
+  if (isDirty !== unloadGuardActive) {
+    if (isDirty) window.addEventListener('beforeunload', warnBeforeUnload);
+    else window.removeEventListener('beforeunload', warnBeforeUnload);
+    unloadGuardActive = isDirty;
+  }
+  L.title(() => currentProjectName() + '｜' + applicationTitle());
+  L.bind($('save'), "title", () => t("editor.230") + downloadName('listen'));
+}
+function choose(dialog) {
+  dialog.returnValue = '';
+  return new Promise(resolve => {
+    dialog.addEventListener('close', () => resolve(dialog.returnValue), { once: true });
+    dialog.showModal();
+  });
+}
+async function askProjectName(rename) {
+  const input = $('nameInput');
+  L.bind($('nameTitle'), "textContent", () => rename ? t(RENAME_ACTION) : t("term.101"));
+  L.bind($('confirmName'), "textContent", () => rename ? t("term.120") : t("term.102"));
+  input.value = rename ? currentProjectName() : '';
+  const choice = choose($('nameDialog'));
+  input.focus();
+  if (rename) input.select();
+  return (await choice) === 'confirm' ? cleanName(input.value).trim() : null;
+}
+async function runProjectFlow(action) {
+  if (busy || shortcutUIOpen()) return;
+  projectFlow = true;
+  try { await action(); }
+  finally {
+    projectFlow = false;
+    startQueuedSessionEnd();
+  }
+}
+async function allowProjectReplacement(action, options = {}) {
+  if (!dirty()) return true;
+  const protectedRevision = revision;
+  L.bind($('unsavedMessage'), "textContent", () => t("editor.98") + t(action) + t("editor.231"));
+  const detail = $('unsavedDetail');
+  L.bind(detail, "textContent", () => options.detail?.() || '');
+  detail.hidden = !options.detail;
+  L.bind($('saveUnsaved'), "textContent", () => options.save?.() || t("term.114"));
+  L.bind($('discardUnsaved'), "textContent", () => options.discard?.() || t("term.115"));
+  const choice = await choose($('unsavedDialog'));
+  const allowed = choice === 'discard' || (choice === 'save' && await saveProject());
+  if (!allowed) return false;
+  if (revision === protectedRevision && (choice === 'discard' || !dirty())) return true;
+  status(() => t("editor.232"));
+  return false;
+}
+function replaceProject(name, nextClips, nextSources, nextTail = 0, nextFixed = null, useSystemName = false) {
+  invalidatePreview();
+  sources = nextSources;
+  waveCache.clear();
+  clips = nextClips;
+  tailFrames = nextTail;
+  fixedFrames = nextFixed;
+  insertAt = null;
+  $('insertFiles').value = '';
+  projectName = name;
+  systemProjectName = useSystemName;
+  serial = 0;
+  history = [];
+  redo = [];
+  revision = loadedRevision = ++nextRevision;
+  confirmedRevisions.clear();
+  pendingDownloads.clear();
+  setSelection([]);
+  cursor = 0;
+  collectSources();
+}
+function renderSessionWait() {
+  $('sessionWait').hidden = !pendingSessionEnd;
+  if (!pendingSessionEnd) {
+    L.bind($('sessionWaitMessage'), "textContent", () => '');
+    return;
+  }
+  const message = () => {
+  const task = activeTask ? t(activeTask) : t("editor.233");
+  let text = t("editor.234") + task + t("editor.235");
+  if (activeTask === "editor.92") text += t("editor.236");
+  if (activeTask === "editor.224" || activeTask === "editor.92") {
+    text += t("editor.237");
+  }
+  return text;
+  };
+  L.bind($('sessionWaitMessage'), "textContent", () => message());
+}
+function startQueuedSessionEnd() {
+  renderSessionWait();
+  if (!pendingSessionEnd || busy || shortcutUIOpen()) return;
+  pendingSessionEnd = false;
+  renderSessionWait();
+  void runProjectFlow(endSession);
+}
+function requestSessionEnd() {
+  pendingSessionEnd = true;
+  startQueuedSessionEnd();
+}
+function startTask(label) {
+  activeTask = label;
+  busy = true;
+  render();
+}
+function finishTask() {
+  activeTask = undefined;
+  busy = false;
+  render();
+  startQueuedSessionEnd();
+}
+async function endSession() {
+  endingSession = true;
+  try {
+    if (await choose($('sessionConfirm')) !== 'continue') return;
+    const allowed = await allowProjectReplacement("term.137", {
+      save: () => t("editor.238"),
+      discard: () => t("editor.239")
+    });
+    if (!allowed) return;
+
+    // Active import, project loading and encoding must settle before this point.
+    // URLs already handed to the browser for download keep their normal lifetime.
+    if (clipDrag) cancelAnimationFrame(clipDrag.animation);
+    clipDrag = trim = playheadDrag = undefined;
+    dismissMarquee();
+    $('insertion').hidden = $('insertShift').hidden = true;
+    $('insertion').classList.remove('insert-line');
+    L.bind($('trimReadout'), "textContent", () => '');
+    $('trimReadout').removeAttribute('data-invalid');
+    closeClipMenu();
+    $('clipMenu').replaceChildren();
+
+    replaceProject(defaultProjectName(), [], new Map(), 0, null, true);
+    clipSerial = downloadSerial = 0;
+    pendingSessionEnd = false;
+    activeTask = mp3Job = undefined;
+    $('files').value = $('project').value = $('nameInput').value = '';
+    for (const id of ['nameTitle', 'saveFileName', 'confirmationFileName', 'confirmationVersion', 'unsavedMessage', 'unsavedDetail']) {
+      L.bind($(id), "textContent", () => '');
+    }
+    $('downloadPicker').onchange = null;
+    $('downloadPicker').replaceChildren();
+    for (const id of ['nameDialog', 'unsavedDialog', 'saveWarning', 'saveConfirmation', 'clearConfirm', 'sessionConfirm']) {
+      $(id).returnValue = '';
+    }
+    scale = 12;
+    syncZoom();
+    $('goTime').value = '';
+    $('snap').checked = $('snap').defaultChecked;
+    $('scroll').scrollLeft = 0;
+    L.bind($('previewLabel'), "textContent", () => t("editor.12"));
+    render();
+    status(() => t("editor.240"));
+    $('newProject').focus();
+  } finally { endingSession = false; }
+}
+async function createProject() {
+  const name = await askProjectName(false);
+  if (name === null || !await allowProjectReplacement("term.101")) return;
+  replaceProject(name || defaultProjectName(), [], new Map(), 0, null, !name);
+  render();
+  L.bind($('previewLabel'), "textContent", () => t("editor.12"));
+  status(() => t("editor.241"));
+}
+async function renameProject() {
+  const inputName = await askProjectName(true);
+  if (inputName === null) return;
+  const name = inputName || defaultProjectName();
+  if (name === projectName && !systemProjectName) return;
+  const before = capture(RENAME_ACTION);
+  projectName = name;
+  systemProjectName = false;
+  recordEdit(before);
+  collectSources();
+  renderProjectName();
+  renderHistoryControls();
+  status(() => t("editor.242"));
+}
+function validText(value) {
+  return typeof value === 'string' && value.length <= CAPACITY.textLength;
+}
+function checkClipLayout(items, tail, fixed = null) {
+  let boundary = 0;
+  for (const clip of items) {
+    if (clip.position < boundary || !Number.isSafeInteger(endAt(clip))) throw L.error(() => t("editor.243"));
+    boundary = endAt(clip);
+  }
+  if (fixed !== null && boundary > fixed) throw L.error(() => t("editor.244"));
+  if (boundary + tail > LIMIT) throw L.error(() => t("editor.245"));
+}
+function base64Size(data) {
+  if (typeof data !== 'string' || !data.length || data.length % 4 !== 0) throw L.error(() => t("editor.246"));
+  const size = data.length / 4 * 3 - (data.endsWith('==') ? 2 : data.endsWith('=') ? 1 : 0);
+  checkFileSize(size, CAPACITY.fileBytes);
+  return size;
+}
+function decodeBase64(data, size) {
+  const raw = new Uint8Array(size);
+  let offset = 0;
+  for (let i = 0; i < data.length; i += CAPACITY.base64Chunk) {
+    const chunk = atob(data.slice(i, i + CAPACITY.base64Chunk));
+    for (let j = 0; j < chunk.length; j++) raw[offset++] = chunk.charCodeAt(j);
+  }
+  return raw;
+}
+function projectRecord(value) {
+  return value !== null && typeof value === 'object' && Object.getPrototypeOf(value) === Object.prototype &&
+    !['__proto__', 'constructor', 'prototype'].some(key => Object.hasOwn(value, key));
+}
+function validateEncodedAudio(data) {
+  const padding = data.endsWith('==') ? 2 : data.endsWith('=') ? 1 : 0;
+  const end = data.length - padding;
+  for (let i = 0; i < end; i += CAPACITY.base64Chunk) {
+    if (/[^A-Za-z0-9+/]/.test(data.slice(i, Math.min(end, i + CAPACITY.base64Chunk)))) {
+      throw L.error(() => t("editor.246"));
+    }
+  }
+  if (padding) {
+    const last = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/'.indexOf(data[end - 1]);
+    if (last < 0 || (last & (padding === 2 ? 15 : 3))) throw L.error(() => t("editor.247"));
+  }
+}
+function validateProject(project) {
+  if (!projectRecord(project) || ![2, 3, 4, 5].includes(project.version) || !Array.isArray(project.clips) || !Array.isArray(project.sources)) {
+    throw L.error(() => t("editor.248"));
+  }
+  if (project.name != null && !validText(project.name)) throw L.error(() => t("editor.249"));
+  if (project.clips.length > CAPACITY.clipCount) throw L.error(() => t("editor.250") + CAPACITY.clipCount + t("editor.251"));
+  if (project.sources.length > CAPACITY.sourceCount) throw L.error(() => t("editor.252") + CAPACITY.sourceCount + t("editor.251"));
+  const positioned = project.version >= 4;
+  const fixed = project.version === 5 ? project.fixedFrames : null;
+  if (project.version === 5 && (!Number.isSafeInteger(fixed) || fixed < 0 || fixed > LIMIT || project.tailFrames !== 0)) {
+    throw L.error(() => t("editor.253"));
+  }
+  const tail = positioned ? project.tailFrames : 0;
+  if (!Number.isSafeInteger(tail) || tail < 0 || tail > LIMIT || (positioned && project.sampleRate !== RATE)) {
+    throw L.error(() => t("editor.254"));
+  }
+  const encoded = new Map();
+  let raw = 0;
+  for (const source of project.sources) {
+    if (!projectRecord(source) || !validText(source.id) || !source.id || encoded.has(source.id)) {
+      throw L.error(() => t("editor.255"));
+    }
+    const size = base64Size(source.data);
+    raw += size;
+    if (raw > CAPACITY.rawBytes) throw L.error(() => t("editor.256") + megabytes(CAPACITY.rawBytes) + t("editor.168"));
+    encoded.set(source.id, { data: source.data, size });
+  }
+  const ids = new Set(), needed = new Set();
+  let nextPosition = 0;
+  const sequence = project.clips.map((clip, index) => {
+    if (!projectRecord(clip) || !validText(clip.name) || !Number.isFinite(clip.start) || !Number.isFinite(clip.end) ||
+        clip.start < 0 || clip.end <= clip.start || !Number.isFinite(clip.gain) || clip.gain < 0 || clip.gain > 8 ||
+        (clip.source != null && !validText(clip.source))) throw L.error(() => t("editor.257"));
+    const source = clip.source || undefined;
+    if (source && !encoded.has(source)) throw L.error(() => t("editor.258"));
+    if (source) needed.add(source);
+    if (positioned) {
+      if (!validText(clip.id) || !clip.id || ids.has(clip.id) || clip.source === '' ||
+          !Number.isSafeInteger(clip.position) || clip.position < 0 ||
+          !Number.isSafeInteger(clip.start) || !Number.isSafeInteger(clip.end) ||
+          clip.end > LIMIT) throw L.error(() => t("editor.259"));
+      ids.add(clip.id);
+      return { id: clip.id, position: clip.position, source,
+        name: clip.name, start: clip.start, end: clip.end, gain: clip.gain };
+    }
+    if (clip.end > LIMIT / RATE + .001) throw L.error(() => t("editor.260"));
+    const start = source ? frame(clip.start) : 0;
+    const end = source ? Math.max(start + 1, frame(clip.end)) : Math.max(1, frame(clip.end - clip.start));
+    const position = nextPosition;
+    nextPosition += end - start;
+    return { id: 'legacy-' + (index + 1), position, source, name: cleanName(clip.name), start, end,
+      gain: clip.gain, legacyStart: clip.start, legacyEnd: clip.end };
+  });
+  if (positioned) sequence.sort(timelineOrder);
+  checkClipLayout(sequence, tail, fixed);
+  // Validate every encoded field before any decode. Unused sources are never decoded.
+  for (const [id, entry] of encoded) {
+    validateEncodedAudio(entry.data);
+    if (!needed.has(id)) encoded.delete(id);
+  }
+  return { encoded, sequence, positioned, tail, fixed, name: project.name };
+}
+async function readProject(file) {
+  checkFileSize(file.size, CAPACITY.projectBytes);
+  let project;
+  try { project = JSON.parse(await file.text()); }
+  catch (error) {
+    if (error instanceof SyntaxError) throw L.error(() => t("editor.261"));
+    throw error;
+  }
+  const plan = validateProject(project);
+  project = undefined;
+  const held = sourceUsage(sources);
+  const incoming = [...plan.encoded.values()].reduce((sum, entry) => sum + entry.size, 0);
+  if (held.raw + incoming > CAPACITY.workingRawBytes) throw L.error(() => t("editor.262"));
+  const map = new Map();
+  let decoded = 0;
+  for (const [id, { data, size }] of plan.encoded) {
+    const raw = decodeBase64(data, size);
+    plan.encoded.delete(id);
+    const kind = audioKind(raw.subarray(0, CAPACITY.probeBytes));
+    const budget = { frames: LIMIT, retained: CAPACITY.retainedDecodedBytes - decoded,
+      working: CAPACITY.workingDecodedBytes - held.decoded - decoded };
+    if (kind === 'wav') {
+      const info = wavInfo(raw.subarray(0, CAPACITY.probeBytes), size);
+      if (info && info.frames > 1) checkDecoded(info.frames - 1, info.channels, budget);
+    }
+    const asset = await decodeSource(raw.buffer, new Blob([raw]), kind, budget);
+    decoded += asset.mono.byteLength + asset.peaks.byteLength;
+    map.set(id, asset);
+  }
+  let nextPosition = 0;
+  for (const clip of plan.sequence) {
+    const source = map.get(clip.source);
+    if (plan.positioned) {
+      if (source && clip.end > source.mono.length) throw L.error(() => t("editor.263"));
+      continue;
+    }
+    if (source) {
+      const length = source.mono.length;
+      if (clip.legacyStart >= length / RATE || clip.legacyEnd > length / RATE + .001) {
+        throw L.error(() => t("editor.264"));
+      }
+      clip.start = clamp(clip.start, 0, length - 1);
+      clip.end = clamp(clip.end, clip.start + 1, length);
+    }
+    delete clip.legacyStart;
+    delete clip.legacyEnd;
+    clip.position = nextPosition;
+    nextPosition += duration(clip);
+  }
+  checkClipLayout(plan.sequence, plan.tail, plan.fixed);
+  const storedName = plan.name?.trim();
+  const name = displayProjectName(storedName || file.name.replace(/\.(listen|json)$/i, ''));
+  return { map, sequence: plan.sequence, name, tail: plan.tail, fixed: plan.fixed };
+}
+async function serializeProject(name = currentProjectName()) {
+  const metadata = { version: fixedFrames === null ? 4 : 5, name, sampleRate: RATE, tailFrames, clips };
+  if (fixedFrames !== null) metadata.fixedFrames = fixedFrames;
+  if (!validText(name) || clips.some(clip => !validText(clip.name))) throw L.error(() => t("editor.265"));
+  const prefix = JSON.stringify(metadata).slice(0, -1) + ',"sources":[';
+  const suffix = ']}';
+  const assets = [...referencedIds()].map(id => ({ id, raw: sources.get(id).raw }));
+  const headers = assets.map(({ id }, i) => (i ? ',' : '') + '{"id":' + JSON.stringify(id) + ',"data":"');
+  const close = '"}';
+  const bytes = new Blob([prefix, suffix, ...headers]).size +
+    assets.reduce((sum, { raw }) => sum + close.length + 4 * Math.ceil(raw.size / 3), 0);
+  if (bytes > CAPACITY.projectBytes) throw L.error(() => t("editor.266") + megabytes(CAPACITY.projectBytes) + t("editor.267"));
+  checkDownloadCapacity(bytes);
+  const parts = [prefix];
+  for (const [i, asset] of assets.entries()) {
+    const chunks = [headers[i]];
+    for (let at = 0; at < asset.raw.size; at += CAPACITY.base64Chunk) {
+      const raw = new Uint8Array(await asset.raw.slice(at, at + CAPACITY.base64Chunk).arrayBuffer());
+      // 49,152 is divisible by three; 16,384-byte conversion pieces are joined before encoding.
+      const text = String.fromCharCode(...raw.subarray(0, 16384)) +
+        String.fromCharCode(...raw.subarray(16384, 32768)) + String.fromCharCode(...raw.subarray(32768));
+      chunks.push(btoa(text));
+    }
+    parts.push(new Blob([...chunks, close]));
+  }
+  return new Blob([...parts, suffix], { type: 'application/json' });
+}
+async function confirmDownload(request) {
+  const picker = $('downloadPicker');
+  $('downloadPickerLabel').hidden = Boolean(request);
+  $('endAfterDownload').hidden = endingSession;
+  picker.replaceChildren();
+  if (!request) {
+    for (const pending of [...pendingDownloads.values()].reverse()) {
+      const option = document.createElement('option');
+      option.value = String(pending.id);
+      L.bind(option, "textContent", () => t("editor.268") + pending.id + ' · ' + pending.filename);
+      picker.append(option);
+    }
+  }
+  function showSelection() {
+    const selectedRequest = request || pendingDownloads.get(Number(picker.value));
+    L.bind($('confirmationFileName'), "textContent", () => selectedRequest.filename);
+    L.bind($('confirmationVersion'), "textContent", () => t("editor.268") + selectedRequest.id + ' · ' +
+      (selectedRequest.revision === revision ? t("term.118") : t("term.119")));
+    return selectedRequest;
+  }
+  let current = showSelection();
+  picker.onchange = () => { current = showSelection(); };
+  const choice = await choose($('saveConfirmation'));
+  picker.onchange = null;
+  if (choice === 'end' && !endingSession) requestSessionEnd();
+  if (choice !== 'confirmed' || pendingDownloads.get(current.id) !== current) return false;
+  confirmedRevisions.add(current.revision);
+  pendingDownloads.delete(current.id);
+  renderProjectName();
+  status(() => current.revision === revision ? t("editor.269") : t("editor.270"));
+  return true;
+}
+async function saveProject() {
+  const requestedRevision = revision;
+  const name = currentProjectName();
+  const filename = downloadName('listen', name);
+  L.bind($('saveFileName'), "textContent", () => filename);
+  if (await choose($('saveWarning')) !== 'download') return false;
+  if (revision !== requestedRevision) {
+    status(() => t("editor.271"));
+    return false;
+  }
+  const ownsTask = !busy;
+  let nearLimit = false;
+  if (ownsTask) startTask("editor.272");
+  try {
+    const payload = await serializeProject(name);
+    if (revision !== requestedRevision) throw L.error(() => t("editor.273"));
+    nearLimit = payload.size >= CAPACITY.projectBytes * CAPACITY.warning;
+    download(payload, filename, "term.99");
+    if (systemProjectName) {
+      projectName = name;
+      systemProjectName = false;
+      for (const entry of [...history, ...redo]) {
+        if (entry.systemProjectName) {
+          entry.projectName = name;
+          entry.systemProjectName = false;
+        }
+      }
+    }
+  } catch (error) {
+    status(() => t("editor.274") + explainError(error) + t("editor.275"));
+    return false;
+  } finally { if (ownsTask) finishTask(); }
+  const request = { id: ++downloadSerial, revision: requestedRevision, filename };
+  pendingDownloads.set(request.id, request);
+  renderProjectName();
+  status(() => t("editor.276") + (nearLimit ? t("editor.277") : ''));
+  return await confirmDownload(request);
+}
+async function openProject(event) {
+  const input = event.target;
+  const file = input.files[0];
+  input.value = '';
+  if (!file) return;
+  await runProjectFlow(async () => {
+    startTask("editor.278");
+    try {
+      status(() => file.size >= CAPACITY.projectBytes * CAPACITY.warning && file.size <= CAPACITY.projectBytes ?
+        t("editor.279") : t("editor.280"));
+      const result = await readProject(file);
+      if (pendingSessionEnd) {
+        status(() => t("editor.281"));
+        return;
+      }
+      if (!await allowProjectReplacement("editor.282")) return;
+      replaceProject(result.name, result.sequence, result.map, result.tail, result.fixed);
+      status(() => t("editor.283") + (file.size >= CAPACITY.projectBytes * CAPACITY.warning ? t("editor.277") : ''));
+    } catch (error) {
+      status(() => t("editor.284") + cleanName(file.name) + t("editor.285") + explainError(error) + t("editor.286"));
+    } finally { finishTask(); }
+  });
+}
+async function output(mode, seq = timelineAudio(), autoplay = false, filename) {
+  if (busy || !seq.length) return;
+  const peak = outputPeak(seq);
+  if (mode === 'mp3' && !encoderAvailable()) {
+    return status(() => t("editor.287"));
+  }
+  if (['wav', 'mp3'].includes(mode) && peak > 1 && !confirm(t("editor.288"))) {
+    status(() => t("editor.289"));
+    return;
+  }
+  if (mode === 'mp3') mp3Job = new AbortController();
+  startTask(mode === 'mp3' ? "editor.92" : mode === 'wav' ? "editor.224" : "editor.290");
+  status(() => mode === 'mp3' ? t("editor.291") : t("editor.292"));
+  try {
+    const fullPreview = mode === 'wav' && previewKind === 'full' ? previewBlob : undefined;
+    const frames = outputLength(seq);
+    if (mode === 'wav') checkDownloadCapacity(44 + frames * 2);
+    if (mode === 'mp3') checkDownloadCapacity(Math.ceil(frames / RATE * bitrate() * 125) + 4096);
+    const blob = mode === 'mp3' ? await makeMp3(seq, mp3Job) : fullPreview ?? await makeWav(seq);
+    if (mode === 'mp3') {
+      download(blob, filename ?? downloadName('mp3'), 'MP3');
+      status(() => t("editor.293"));
+    } else if (mode === 'wav') {
+      download(blob, filename ?? downloadName('wav'), 'WAV');
+      status(() => t("editor.294"));
+    } else {
+      const nextPreviewUrl = URL.createObjectURL(blob);
+      invalidatePreview();
+      previewUrl = nextPreviewUrl;
+      previewBlob = blob;
+      previewKind = mode;
+      if (mode === 'full') pendingSeek = cursor;
+      player.src = previewUrl;
+      L.bind($('previewLabel'), "textContent", () => (mode === 'single' ? t("editor.295") + seq[0].name : t("editor.296")) +
+        (peak > 1 ? t("editor.297") : ''));
+      if (autoplay) {
+        await player.play();
+        status(() => t("editor.298"));
+      } else status(() => t("editor.299"));
+    }
+  } catch (error) {
+    status(() => error.name === 'AbortError' ? t("editor.300") :
+      t("editor.301") + explainError(error) + t("editor.302"));
+  } finally {
+    mp3Job = undefined;
+    finishTask();
+  }
+}
+$('track').onclick = event => {
+  if (suppressMarqueeClick) { suppressMarqueeClick = false; return; }
+  if (!busy && !trim && !event.target.closest('.clip,.head-grip')) {
+    const value = timelineFrame(event);
+    const clip = clips[selectAt(value)];
+    setSelection(clip ? [clip] : []);
+    seek(value);
+  }
+};
+$('import').onclick = () => $('files').click();
+$('files').onchange = event => load(event.target.files);
+$('insertAudio').onclick = () => askForRecording(cursor);
+$('insertFiles').onchange = event => {
+  const position = insertAt;
+  insertAt = null;
+  if (position !== null && !clips.some(clip => clip.position < position && position < endAt(clip)) && position <= total()) {
+    load(event.target.files, position);
+  } else event.target.value = '';
+};
+$('insertFiles').oncancel = () => { insertAt = null; };
+$('drop').ondragover = event => event.preventDefault();
+$('drop').ondrop = event => { event.preventDefault(); load(event.dataTransfer.files); };
+$('silence').onclick = () => addSilence($('seconds').valueAsNumber);
+const MIN_SCALE = .005, MAX_SCALE = 250;
+function syncZoom() {
+  $('zoom').value = 1000 * Math.log(scale / MIN_SCALE) / Math.log(MAX_SCALE / MIN_SCALE);
+  L.bind($('zoom'), "@aria-valuetext", () => scale.toFixed(2) + t("editor.303"));
+}
+function renderVisibleTimeline() {
+  const scroll = $('scroll'), ruler = $('ruler');
+  const left = scroll.scrollLeft, right = left + scroll.clientWidth;
+  const step = [.25,.5,1,2,5,10,15,30,60,120,300,600,1200,1800,3600].find(n => n * scale >= 76) || 3600;
+  const seconds = total() / RATE;
+  const fragment = document.createDocumentFragment();
+  const tickAt = second => {
+    const tick = document.createElement('span'), x = second * scale;
+    tick.className = 'tick';
+    if (second > 0 && x > $('track').clientWidth - 74) tick.classList.add('tick-end');
+    tick.style.left = x + 'px';
+    L.bind(tick, "textContent", () => clock(frame(second), step < 1 ? 2 : 0));
+    fragment.append(tick);
+  };
+  for (let second = Math.max(0, Math.floor((left - 76) / scale / step) * step);
+      second <= Math.min(seconds, (right + 76) / scale); second += step) {
+    if (second === 0 || (seconds - second) * scale >= 76) tickAt(second);
+  }
+  if (seconds > 0 && seconds * scale >= 76 && seconds * scale >= left - 1 && seconds * scale <= right + 74) tickAt(seconds);
+  ruler.replaceChildren(fragment);
+  for (const tile of $('track').querySelectorAll('.clip')) {
+    const clip = clips[Number(tile.dataset.index)];
+    const x = clip.position / RATE * scale, width = duration(clip) / RATE * scale;
+    const canvas = tile.querySelector('canvas');
+    if (x + width >= left && x <= right && width >= 6) {
+      if (!canvas) tile.insertBefore(waveFor(clip), tile.children[1] || null);
+    } else if (canvas) canvas.remove();
+  }
+}
+function setZoom(value, pixel = $('scroll').clientWidth / 2, start = false) {
+  const scroll = $('scroll');
+  const seconds = (scroll.scrollLeft + pixel) / scale;
+  scale = clamp(value, MIN_SCALE, MAX_SCALE);
+  syncZoom();
+  renderTimeline(start ? 0 : seconds * scale - pixel);
+}
+$('zoom').oninput = event => setZoom(MIN_SCALE * (MAX_SCALE / MIN_SCALE) ** (Number(event.target.value) / 1000));
+$('zoomIn').onclick = () => setZoom(scale * 1.5);
+$('zoomOut').onclick = () => setZoom(scale / 1.5);
+$('fit').onclick = () => setZoom(($('scroll').clientWidth - 16) / Math.max(1, total() / RATE), 0, true);
+$('scroll').addEventListener('wheel', event => {
+  if (!event.ctrlKey || busy || trim || clipDrag || playheadDrag) return;
+  event.preventDefault();
+  const scroll = $('scroll');
+  setZoom(scale * (event.deltaY < 0 ? 1.25 : .8), event.clientX - scroll.getBoundingClientRect().left);
+}, { passive: false });
+$('goStart').onclick = () => keyboardSeek(0);
+$('goEnd').onclick = () => keyboardSeek(total());
+$('goCursor').onclick = () => showCursor();
+$('goTo').onclick = () => {
+  const target = parsePosition($('goTime').value);
+  if (!Number.isSafeInteger(target) || target < 0 || target > total()) return status(() => t("editor.304"));
+  keyboardSeek(target);
+};
+$('goTime').onkeydown = event => { if (event.key === 'Enter') $('goTo').click(); };
+$('lengthMode').onchange = event => {
+  const target = total();
+  edit("editor.305", () => {
+    fixedFrames = event.target.value === 'fixed' ? target : null;
+    tailFrames = fixedFrames === null ? target - contentEnd() : 0;
+  });
+};
+$('fixedLength').onchange = event => {
+  const value = parsePosition(event.target.value);
+  if (!Number.isSafeInteger(value) || value < contentEnd() || value > LIMIT) {
+    event.target.value = clock(fixedFrames, 3);
+    return status(() => t("editor.306"));
+  }
+  edit("editor.307", () => { fixedFrames = value; });
+};
+$('alignEnd').onclick = () => {
+  const items = selection();
+  if (busy || !items.some(clip => clip.source)) return;
+  const position = total() - (endAt(items.at(-1)) - items[0].position);
+  const next = positionGroup(items, position, 0);
+  if (!next) return status(() => t("editor.308"));
+  commitPositions(next, 0, items, clips[selected], position, "term.129");
+};
+$('left').onclick = () => move(-1);
+$('right').onclick = () => move(1);
+$('duplicate').onclick = duplicateClip;
+$('remove').onclick = () => deleteClip();
+$('ripple').onclick = () => deleteClip(true);
+$('tail').onchange = event => setTail(event.target.value);
+$('split').onclick = () => split();
+$('undo').onclick = () => stepHistory(history, redo, "term.111");
+$('redo').onclick = () => stepHistory(redo, history, "term.112");
+$('clear').onclick = () => runProjectFlow(async () => {
+  if (!total()) return;
+  const originalRevision = revision;
+  const allowed = dirty() ? await allowProjectReplacement("term.136", {
+    detail: () => t("editor.95"),
+    discard: () => t("editor.309")
+  }) : await choose($('clearConfirm')) === 'clear';
+  if (!allowed || revision !== originalRevision) return;
+  edit("editor.310", () => { clips = []; tailFrames = 0; if (fixedFrames !== null) fixedFrames = 0; setSelection([]); cursor = 0; });
+  status(() => t("editor.311"));
+});
+$('endSession').onclick = requestSessionEnd;
+$('cancelSessionWait').onclick = () => {
+  pendingSessionEnd = false;
+  renderSessionWait();
+};
+$('normalizeSelected').onclick = () => normalize('selected');
+$('normalizeAll').onclick = () => normalize('all');
+$('newProject').onclick = () => runProjectFlow(createProject);
+$('renameProject').onclick = () => runProjectFlow(renameProject);
+$('cancelName').onclick = () => $('nameDialog').close();
+$('save').onclick = () => runProjectFlow(saveProject);
+$('reviewDownloads').onclick = () => runProjectFlow(() => pendingDownloads.size && confirmDownload());
+$('open').onclick = () => $('project').click();
+$('project').onchange = openProject;
+$('preview').onclick = () => output('full');
+$('single').onclick = () => output('single', [clips[selected]]);
+$('exportAudio').onclick = () => {
+  if (busy || projectFlow || !total() || $('exportDialog').open) return;
+  $('exportName').value = currentProjectName();
+  $('exportFormat').value = 'mp3';
+  $('bitrate').value = '128';
+  updateExportDialog();
+  $('exportDialog').showModal();
+};
+$('exportName').oninput = updateExportDialog;
+$('exportFormat').onchange = $('bitrate').onchange = updateExportDialog;
+$('cancelExport').onclick = () => $('exportDialog').close();
+$('exportForm').onsubmit = event => {
+  event.preventDefault();
+  if (!$('exportDialog').open || $('confirmExport').disabled || busy) return;
+  const format = $('exportFormat').value;
+  const filename = downloadName(format, $('exportName').value);
+  $('exportDialog').close();
+  void output(format, undefined, false, filename);
+};
+$('exportDialog').addEventListener('close', () => {
+  if ($('exportDialog').open) return;
+  $('exportName').value = '';
+  L.bind($('exportFilename'), "textContent", () => '');
+});
+$('cancelMp3').onclick = () => mp3Job?.abort();
+function warnBeforeUnload(event) {
+  event.preventDefault();
+  event.returnValue = true;
+}
+
+let trim, clipDrag, playheadDrag, animation = 0, pendingSeek;
+const quickSilence = $('quickSilence');
+const track = $('track');
+const displayTime = value => (value / RATE).toFixed(3) + t("editor.312");
+const selectAt = value => clips.findIndex(clip => value >= clip.position && value < endAt(clip));
+function updatePlayback() {
+  const full = previewKind === 'full';
+  L.bind($('play'), "textContent", () => full && !player.paused ? t("term.15") : t("term.14"));
+  $('play').disabled = busy || !total();
+  $('stop').disabled = busy || (!cursor && (!full || player.paused));
+}
+function syncPlayback() {
+  if (previewKind === 'full' && pendingSeek === undefined) {
+    cursor = clamp(frame(player.currentTime), 0, total());
+    updateTime();
+    updatePlayback();
+    if (!player.paused) {
+      const scroll = $('scroll');
+      const x = cursor / RATE * scale;
+      if (x > scroll.scrollLeft + scroll.clientWidth - 12 || x < scroll.scrollLeft) {
+        scroll.scrollLeft = Math.max(0, x - 24);
+      }
+    }
+  }
+}
+function animatePlayback() {
+  syncPlayback();
+  if (previewKind === 'full' && !player.paused) animation = requestAnimationFrame(animatePlayback);
+}
+stopExtra = () => {
+  pendingSeek = undefined;
+  cancelAnimationFrame(animation);
+  animation = 0;
+};
+seek = (value, redraw = true) => {
+  cursor = value;
+  if (previewKind === 'full') {
+    if (player.readyState) player.currentTime = value / RATE;
+    else pendingSeek = value;
+  }
+  if (redraw) render();
+  else { updateTime(); updatePlayback(); }
+};
+async function togglePlay() {
+  if (busy || !total()) return;
+  if (previewKind === 'full' && !player.paused) {
+    player.pause();
+    return;
+  }
+  if (cursor >= total()) cursor = 0;
+  if (previewKind !== 'full') {
+    await output('full', undefined, true);
+    return;
+  }
+  const playingUrl = previewUrl;
+  try {
+    if (player.readyState) player.currentTime = cursor / RATE;
+    else pendingSeek = cursor;
+    await player.play();
+  } catch {
+    if (previewUrl === playingUrl) status(() => t("editor.313"));
+  }
+}
+$('play').onclick = togglePlay;
+$('stop').onclick = () => {
+  player.pause();
+  if (previewKind === 'single' && player.readyState) player.currentTime = 0;
+  seek(0);
+};
+player.addEventListener('loadedmetadata', () => {
+  if (previewKind === 'full' && pendingSeek !== undefined) {
+    player.currentTime = pendingSeek / RATE;
+    pendingSeek = undefined;
+  }
+});
+player.addEventListener('play', () => {
+  cancelAnimationFrame(animation);
+  animatePlayback();
+});
+player.addEventListener('pause', () => {
+  cancelAnimationFrame(animation);
+  syncPlayback();
+  updatePlayback();
+});
+player.addEventListener('seeked', syncPlayback);
+player.addEventListener('ended', updatePlayback);
+let shortcutUIOpen = () => false;
+function showCursor() {
+  const scroll = $('scroll');
+  const x = cursor / RATE * scale;
+  if (x < scroll.scrollLeft || x >= scroll.scrollLeft + scroll.clientWidth - 12) {
+    scroll.scrollLeft = Math.max(0, x - scroll.clientWidth / 2);
+  }
+}
+function keyboardSeek(value) {
+  if (!total()) return;
+  const target = clamp(value, 0, total());
+  const clip = target === total() ? clips.at(-1) : clips[selectAt(target)];
+  setSelection(clip ? [clip] : []);
+  seek(target);
+  showCursor();
+}
+const keyActions = {
+  Delete: () => $('remove').click(),
+  Home: () => keyboardSeek(0),
+  End: () => keyboardSeek(total()),
+  ArrowLeft: () => keyboardSeek(cursor - frame(.1)),
+  ArrowRight: () => keyboardSeek(cursor + frame(.1))
+};
+const controlActions = {
+  a: () => { setSelection(clips); render(); },
+  z: () => $('undo').click(),
+  y: () => $('redo').click(),
+  s: () => $('save').click(),
+  d: () => $('duplicate').click(),
+  b: () => {
+    const index = selectAt(cursor);
+    if (canSplit(index, true)) split(index, true);
+  }
+};
+document.addEventListener('keydown', event => {
+  if (projectFlow && event.ctrlKey && !event.altKey && !event.metaKey && event.key.toLowerCase() === 's') {
+    event.preventDefault();
+    return;
+  }
+  if (event.key === 'Escape' && (clipDrag || trim || playheadDrag || marquee)) {
+    event.preventDefault();
+    if (clipDrag) finishClipDrag(false);
+    else if (trim) trim.finish(false);
+    else if (playheadDrag) playheadDrag.finish(false);
+    else { suppressMarqueeClick = true; dismissMarquee(); }
+    return;
+  }
+  if (event.defaultPrevented || event.isComposing || event.altKey || event.metaKey ||
+      shortcutUIOpen() || busy || trim || clipDrag || playheadDrag) return;
+  const target = event.target instanceof Element ? event.target : null;
+  if (target?.closest('input, textarea, select') || target?.isContentEditable) return;
+  let action;
+  if (event.ctrlKey) {
+    const key = event.key.toLowerCase();
+    action = event.shiftKey ? (key === 'z' ? controlActions.y : null) : controlActions[key];
+  } else if (event.shiftKey && event.key === 'Delete') {
+    action = () => $('ripple').click();
+  } else if (!event.shiftKey) {
+    if (event.key === 'Escape' && selection().length) action = () => { setSelection([]); render(); };
+    else if (event.code === 'Space' && !target?.closest('button, audio, a')) action = togglePlay;
+    else if (!target?.closest('audio')) action = keyActions[event.key];
+  }
+  if (!action) return;
+  event.preventDefault();
+  if (event.repeat && !['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
+  action();
+});
+for (const seconds of [5, 10, 15, 30, 60, 120]) {
+  const button = document.createElement('button');
+  L.bind(button, "textContent", () => seconds + t("editor.312"));
+  button.onclick = () => addSilence(seconds);
+  quickSilence.append(button);
+}
+function dismissMarquee() {
+  if (!marquee) return;
+  const pointer = marquee.pointer;
+  marquee = undefined;
+  $('selectionBox').hidden = true;
+  if (track.hasPointerCapture(pointer)) track.releasePointerCapture(pointer);
+}
+let suppressMarqueeClick = false;
+track.addEventListener('pointerdown', event => {
+  suppressMarqueeClick = false;
+  if (busy || clipDrag || trim || playheadDrag || event.button !== 0 ||
+      event.target.closest('.clip,#ruler,.head-grip')) return;
+  const rect = track.getBoundingClientRect();
+  if (event.clientY < rect.top + 29) return;
+  event.preventDefault();
+  suppressMarqueeClick = false;
+  marquee = { pointer: event.pointerId, initialX: event.clientX, initialY: event.clientY, start: rawTimelineFrame(event.clientX) };
+  track.setPointerCapture(event.pointerId);
+});
+track.addEventListener('pointermove', event => {
+  if (marquee?.pointer !== event.pointerId) return;
+  if (!marquee.moved && Math.hypot(event.clientX - marquee.initialX, event.clientY - marquee.initialY) < 4) return;
+  marquee.moved = true;
+  const first = marquee.start / RATE * scale, second = rawTimelineFrame(event.clientX) / RATE * scale;
+  const y = track.getBoundingClientRect().top;
+  const top = clamp(Math.min(marquee.initialY, event.clientY) - y, 30, track.offsetHeight);
+  const bottom = clamp(Math.max(marquee.initialY, event.clientY) - y, 30, track.offsetHeight);
+  const box = $('selectionBox');
+  box.hidden = false;
+  Object.assign(box.style, {left: Math.max(0, Math.min(first, second)) + 'px',
+    width: Math.abs(second - first) + 'px', top: top + 'px', height: Math.max(2, bottom - top) + 'px'});
+});
+track.addEventListener('pointerup', event => {
+  if (marquee?.pointer !== event.pointerId) return;
+  const {start, moved, initialY} = marquee;
+  dismissMarquee();
+  if (!moved) return;
+  suppressMarqueeClick = true;
+  const end = rawTimelineFrame(event.clientX);
+  const from = Math.min(start, end), to = Math.max(start, end);
+  const top = track.getBoundingClientRect().top;
+  const hitsLane = Math.min(initialY, event.clientY) < top + 137 && Math.max(initialY, event.clientY) > top + 34;
+  setSelection(hitsLane ? clips.filter(clip => clip.position < to && endAt(clip) > from) : []);
+  render();
+});
+track.addEventListener('pointercancel', dismissMarquee);
+track.addEventListener('lostpointercapture', dismissMarquee);
+function rawTimelineFrame(clientX) {
+  return frame((clientX - track.getBoundingClientRect().left) / scale);
+}
+function installPlayheadDrag(grip) {
+  grip.onpointerdown = event => {
+    if (busy || clipDrag || trim || playheadDrag || event.button !== 0) return;
+    event.preventDefault();
+    const pointer = event.pointerId, previous = cursor;
+    grip.setPointerCapture(pointer);
+    playheadDrag = {
+      finish(commit) {
+        playheadDrag = undefined;
+        const value = commit ? cursor : previous;
+        const clip = clips[selectAt(value)];
+        setSelection(clip ? [clip] : []);
+        seek(value);
+      }
+    };
+    grip.onpointermove = move => {
+      if (playheadDrag && move.pointerId === pointer) seek(clamp(rawTimelineFrame(move.clientX), 0, total()), false);
+    };
+    grip.onpointerup = up => { if (up.pointerId === pointer) playheadDrag?.finish(true); };
+    grip.onpointercancel = grip.onlostpointercapture = () => playheadDrag?.finish(false);
+  };
+}
+function snappedPosition(clip, raw) {
+  if (!$('snap').checked || raw < 0) return raw;
+  const edges = [0, cursor, total()];
+  for (const other of clips) if (other.id !== clip.id) edges.push(other.position, endAt(other));
+  let best = raw, distance = frame(8 / scale) + 1;
+  for (const edge of edges) {
+    for (const candidate of [edge, edge - duration(clip)]) {
+      const delta = Math.abs(raw - candidate);
+      if (delta < distance && canPlace(clip, candidate)) {
+        best = candidate;
+        distance = delta;
+      }
+    }
+  }
+  return best;
+}
+const insertMoveHint = () => t("editor.314");
+function insertionTarget(raw, tolerance, edges) {
+  let target = raw, nearest = tolerance + 1;
+  for (const edge of edges) {
+    const distance = Math.abs(raw - edge);
+    if (distance < nearest) {
+      target = edge;
+      nearest = distance;
+    }
+  }
+  return target;
+}
+function planInsertedMove(items, target) {
+  if (!Array.isArray(items)) items = [items];
+  const first = clips.indexOf(items[0]), group = new Set(items);
+  if (first < 0 || !items.some(clip => clip.source) || items.some((clip, index) => clips[first + index] !== clip) ||
+      !Number.isSafeInteger(target) || target < 0 || target > total() ||
+      clips.some(clip => !group.has(clip) && clip.position < target && target < endAt(clip))) return null;
+  const start = items[0].position, end = endAt(items.at(-1));
+  if (start <= target && target <= end) return null;
+  const length = end - start, position = target > end ? target - length : target;
+  const originalLength = total();
+  const next = clips.map(clip => {
+    if (group.has(clip)) return { ...clip, position: position + clip.position - start };
+    const compact = clip.position >= end ? clip.position - length : clip.position;
+    return { ...clip, position: compact >= position ? compact + length : compact };
+  }).sort(timelineOrder);
+  const newEnd = endAt(next.at(-1));
+  if (newEnd > originalLength) return null;
+  const tail = fixedFrames === null ? originalLength - newEnd : 0;
+  try { checkClipLayout(next, tail, fixedFrames); }
+  catch { return null; }
+  return { next, tail, position };
+}
+function smartCandidate(drag, inside) {
+  const pointer = rawTimelineFrame(drag.x);
+  const free = drag.items.length === 1 ? snappedPosition(drag.clip, pointer - drag.grab) : pointer - drag.grab;
+  if (!inside) return { kind: 'invalid', position: free, reason: () => t("editor.315") };
+  const tolerance = frame(10 / scale);
+  const held = drag.candidate?.kind === 'insert' && Math.abs(pointer - drag.candidate.target) <= frame(14 / scale);
+  const target = held ? drag.candidate.target : insertionTarget(pointer, tolerance, drag.edges);
+  if (drag.items.some(clip => clip.source) && (target !== pointer || drag.edges.includes(target))) {
+    const plan = drag.candidate?.target === target ? drag.candidate.plan : planInsertedMove(drag.items, target);
+    if (plan) return { kind: 'insert', target, plan, position: plan.position };
+  }
+  if (drag.items.length > 1) {
+    if (drag.items.some((item, i) => clips[clips.indexOf(drag.items[0]) + i] !== item) &&
+        (target !== pointer || drag.edges.includes(target))) {
+      return { kind: 'invalid', position: free, reason: () => t("editor.316") };
+    }
+    const next = drag.candidate?.kind === 'free' && drag.candidate.position === free ? drag.candidate.next : positionGroup(drag.items, free);
+    if (next) return { kind: 'free', position: free, next };
+  } else if (canPlace(drag.clip, free)) return { kind: 'free', position: free };
+  return { kind: 'invalid', position: free,
+    reason: () => free < 0 || free + duration(drag.clip) + tailFrames > editingLimit() ?
+      t("editor.317") : t("editor.318") };
+}
+function drawDragCandidate(drag, candidate, scroll) {
+  const ghost = $('insertion'), shifted = $('insertShift'), readout = $('trimReadout');
+  const inserting = candidate.kind === 'insert', invalid = candidate.kind === 'invalid';
+  ghost.hidden = false;
+  ghost.classList.toggle('insert-line', inserting);
+  ghost.classList.toggle('invalid', invalid);
+  ghost.style.left = Math.max(0, (inserting ? candidate.target : candidate.position) / RATE * scale) + 'px';
+  ghost.style.width = inserting ? '3px' : Math.max(1, (endAt(drag.items.at(-1)) - drag.items[0].position) / RATE * scale) + 'px';
+  shifted.hidden = !inserting;
+  const viewKey = inserting ? [candidate.target, scroll.scrollLeft, scale].join('/') : '';
+  if (viewKey !== drag.previewKey) {
+    drag.previewKey = viewKey;
+    shifted.replaceChildren();
+    if (inserting) {
+      const first = Math.min(drag.clip.position, candidate.target) / RATE * scale;
+      shifted.style.left = first + 'px';
+      shifted.style.width = Math.abs(endAt(drag.clip) - candidate.target) / RATE * scale + 'px';
+      const originals = new Map(clips.map(clip => [clip.id, clip.position]));
+      const boxes = [];
+      for (const clip of candidate.plan.next) {
+        const left = clip.position / RATE * scale, right = endAt(clip) / RATE * scale;
+        if (originals.get(clip.id) === clip.position || right < scroll.scrollLeft || left > scroll.scrollLeft + scroll.clientWidth) continue;
+        const box = document.createElement('div');
+        box.className = 'predicted';
+        box.style.left = left - first + 'px';
+        box.style.width = Math.max(3, right - left) + 'px';
+        boxes.push(box);
+      }
+      shifted.append(...boxes);
+    }
+  }
+  readout.dataset.invalid = String(invalid);
+  const message = () => invalid ? t("editor.319") + candidate.reason() : inserting ?
+    t("editor.320") + clock(candidate.target, 3) + t("editor.321") + clock(candidate.position, 3) :
+    t("editor.322") + clock(candidate.position, 3);
+  L.bind(readout, "textContent", () => message());
+}
+function dragPreview(animate = true) {
+  const drag = clipDrag;
+  if (!drag?.started) return;
+  const scroll = $('scroll'), rect = scroll.getBoundingClientRect();
+  const inside = drag.x >= rect.left && drag.x <= rect.right && drag.y >= rect.top && drag.y <= rect.bottom;
+  if (animate && inside && drag.x > rect.right - 30) {
+    if (scroll.scrollLeft + scroll.clientWidth >= track.offsetWidth - 36 && drag.candidate?.kind !== 'insert') {
+      const maximum = editingLimit() / RATE * scale + 12;
+      track.style.width = Math.max(track.offsetWidth, Math.min(maximum, track.offsetWidth + 180)) + 'px';
+    }
+    scroll.scrollLeft += 11;
+  } else if (animate && inside && drag.x < rect.left + 30) scroll.scrollLeft -= 11;
+  drag.candidate = smartCandidate(drag, inside);
+  drawDragCandidate(drag, drag.candidate, scroll);
+  if (animate) drag.animation = requestAnimationFrame(() => dragPreview());
+}
+function finishClipDrag(commit) {
+  const drag = clipDrag;
+  clipDrag = undefined;
+  if (!drag) return;
+  cancelAnimationFrame(drag.animation);
+  $('insertion').hidden = $('insertShift').hidden = true;
+  $('insertion').classList.remove('insert-line');
+  $('insertShift').replaceChildren();
+  L.bind($('trimReadout'), "textContent", () => '');
+  $('trimReadout').removeAttribute('data-invalid');
+  if (!drag.started) return;
+  for (const element of drag.tiles) element.classList.remove('moving');
+  const choice = drag.candidate;
+  if (!commit || revision !== drag.revision || !choice || choice.kind === 'invalid') {
+    if (commit && choice?.reason) status(() => t("editor.319") + choice.reason());
+    render();
+    return;
+  }
+  if (choice.kind === 'free') {
+    if (choice.position === drag.items[0].position) render();
+    else if (choice.next) commitPositions(choice.next, tailFrames, drag.items, drag.clip, choice.position, "editor.118");
+    else { setSelection([drag.clip]); placeClip(drag.clip, choice.position); }
+    return;
+  }
+  const plan = choice.plan;
+  commitPositions(plan.next, plan.tail, drag.items, drag.clip, plan.position, "editor.323");
+  status(() => t("editor.324"));
+}
+function addTrimHandle(element, clip, index, edge) {
+  const handle = document.createElement('button');
+  handle.className = 'trim-handle ' + edge;
+  L.bind(handle, "title", () => edge === 'start' ? t("editor.325") : t("editor.326"));
+  L.bind(handle, "@aria-label", () => handle.title + '：' + clip.name);
+  handle.disabled = busy || groupIds.size > 1;
+  handle.onclick = event => {
+    event.stopPropagation();
+    if (event.detail === 0) {
+      selected = index;
+      seek(offset(index));
+      $('inspector').querySelectorAll('input')[edge === 'start' ? 1 : 2]?.focus();
+    }
+  };
+  handle.onpointerdown = event => {
+    if (busy || clipDrag || trim || playheadDrag || event.button !== 0) return;
+    closeClipMenu();
+    event.preventDefault();
+    event.stopPropagation();
+    player.pause();
+    selected = index;
+    track.querySelector('.clip.sel')?.classList.remove('sel');
+    element.classList.add('sel');
+    trim = {
+      handle, pointer: event.pointerId, x: rawTimelineFrame(event.clientX),
+      next: clip[edge], position: clip.position,
+      finish(commit) {
+        const { next, position } = trim;
+        trim = undefined;
+        L.bind($('trimReadout'), "textContent", () => '');
+        if (commit && position !== null && next !== clip[edge]) {
+          edit("editor.129", () => { clip[edge] = next; clip.position = position; });
+        } else {
+          if (commit && position === null) status(() => t("editor.327"));
+          render();
+        }
+      }
+    };
+    handle.setPointerCapture(event.pointerId);
+    $('trimReadout').dataset.invalid = 'false';
+    L.bind($('trimReadout'), "textContent", () => t("editor.328") + displayTime(duration(clip)));
+  };
+  handle.onpointermove = event => {
+    if (trim?.handle !== handle || trim.pointer !== event.pointerId) return;
+    const change = rawTimelineFrame(event.clientX) - trim.x;
+    const next = edge === 'start' ? clamp(clip.start + change, 0, clip.end - 1) :
+      clamp(clip.end + change, clip.start + 1, sources.get(clip.source).mono.length);
+    if (trim.next === next) return;
+    trim.next = next;
+    trim.position = cutAt(clip, edge, next);
+    const readout = $('trimReadout');
+    const valid = trim.position !== null;
+    element.classList.toggle('invalid', !valid);
+    readout.dataset.invalid = String(!valid);
+    if (!valid) {
+      L.bind(readout, "textContent", () => t("editor.329"));
+      return;
+    }
+    const length = duration({ ...clip, [edge]: next });
+    element.style.left = trim.position / RATE * scale + 'px';
+    element.style.width = Math.max(1, length / RATE * scale) + 'px';
+    L.bind(element.firstElementChild, "textContent", () => clip.name + ' · ' + displayTime(length));
+    L.bind(readout, "textContent", () => t("editor.328") + displayTime(length));
+  };
+  handle.onpointerup = event => { if (trim?.handle === handle && trim.pointer === event.pointerId) trim.finish(true); };
+  handle.onpointercancel = handle.onlostpointercapture = () => { if (trim?.handle === handle) trim.finish(false); };
+  element.append(handle);
+}
+clipExtras = (element, clip, index) => {
+  element.dataset.index = index;
+  let dragged = false;
+  element.onpointerdown = event => {
+    if (event.ctrlKey || event.shiftKey) return;
+    if (busy || trim || clipDrag || playheadDrag || event.button !== 0 || event.target.closest('.trim-handle')) return;
+    event.preventDefault();
+    element.focus({ preventScroll: true });
+    closeClipMenu();
+    dragged = false;
+    const current = selection();
+    const items = current.includes(clip) ? current : [clip];
+    clipDrag = {
+      clip, items, tiles: items.map(item => track.querySelector('[data-index="' + clips.indexOf(item) + '"]')),
+      element, pointer: event.pointerId, initialX: event.clientX, initialY: event.clientY,
+      revision,
+      edges: [0, ...clips.filter(item => !items.includes(item)).flatMap(item => [item.position, endAt(item)]), total()],
+      grab: rawTimelineFrame(event.clientX) - items[0].position
+    };
+    element.setPointerCapture(event.pointerId);
+  };
+  element.onpointermove = event => {
+    if (clipDrag?.element !== element || clipDrag.pointer !== event.pointerId) return;
+    const drag = clipDrag;
+    drag.x = event.clientX;
+    drag.y = event.clientY;
+    if (!drag.started && Math.hypot(drag.x - drag.initialX, drag.y - drag.initialY) >= 4) {
+      dragged = drag.started = true;
+      for (const tile of drag.tiles) tile.classList.add('moving');
+      dragPreview();
+    } else if (drag.started) dragPreview(false);
+  };
+  element.onpointerup = event => {
+    if (clipDrag?.element !== element || clipDrag.pointer !== event.pointerId) return;
+    const drag = clipDrag, rect = $('scroll').getBoundingClientRect();
+    const inside = event.clientX >= rect.left && event.clientX <= rect.right && event.clientY >= rect.top && event.clientY <= rect.bottom;
+    // Only commit the displayed operation. Validate the release location independently.
+    drag.x = event.clientX;
+    drag.y = event.clientY;
+    const release = drag.started && smartCandidate(drag, inside);
+    const shown = drag.candidate;
+    const agrees = release && shown && release.kind === shown.kind &&
+      release.position === shown.position && release.target === shown.target;
+    finishClipDrag(Boolean(agrees));
+  };
+  element.onpointercancel = element.onlostpointercapture = () => {
+    if (clipDrag?.element === element) finishClipDrag(false);
+  };
+  element.onclick = event => {
+    if (busy || trim || dragged) return;
+    chooseClip(clip, event);
+    seek(clamp(timelineFrame(event), offset(index), endAt(clip)));
+  };
+  if (clip.source) {
+    addTrimHandle(element, clip, index, 'start');
+    addTrimHandle(element, clip, index, 'end');
+  }
+};
+redrawExtra = () => {
+  for (const button of quickSilence.querySelectorAll('button')) button.disabled = busy;
+  updatePlayback();
+  const peak = outputPeak(clips);
+  L.bind($('peak'), "textContent", () => peak > 1 ? t("editor.330") : '');
+};
+
+const shortcutHelp = $('shortcutHelp');
+const clipMenu = $('clipMenu');
+function refreshShortcutLabels() {
+$('shortcutRows').replaceChildren();
+const shortcutGroups = [
+  [t("editor.331"), [[t("editor.332"), t("editor.333")], [t("editor.334"), t("editor.335")], [t("editor.336"), 'Ctrl + A'], [t("editor.337"), t("editor.338")], [t("editor.339"), 'Esc']]],
+  [t("editor.57"), [[t("term.44"), 'Delete', 'remove'], [t("term.45"), 'Shift + Delete', 'ripple'], [t("editor.209"), 'Ctrl + D', 'duplicate'], [t("editor.340"), 'Ctrl + B', 'split']]],
+  [t("editor.341"), [[t("term.111"), 'Ctrl + Z'], [t("term.112"), 'Ctrl + Y ／ Ctrl + Shift + Z']]],
+  [t("editor.342"), [[t("editor.343"), 'Space', 'play']]],
+  [t("editor.344"), [[t("editor.345"), 'Home'], [t("editor.346"), 'End'], [t("editor.347"), '←'], [t("editor.348"), '→']]],
+  [t("editor.349"), [[t("term.106"), 'Ctrl + S', 'save']]]
+];
+for (const [group, entries] of shortcutGroups) {
+  entries.forEach(([label, keys, id], index) => {
+    const row = $('shortcutRows').insertRow();
+    L.bind(row.insertCell(), "textContent", () => index ? '' : group);
+    L.bind(row.insertCell(), "textContent", () => label);
+    const cell = row.insertCell();
+    for (const [position, key] of keys.split(' ／ ').entries()) {
+      if (position) cell.append(t("editor.350"));
+      const cap = document.createElement('kbd');
+      L.bind(cap, "textContent", () => key);
+      cell.append(cap, ' ');
+    }
+    if (id) L.bind($(id), "title", () => label + '（' + keys + '）');
+  });
+}
+}
+refreshShortcutLabels();
+L.onChange(refreshShortcutLabels);
+$('shortcuts').onclick = () => { closeClipMenu(); shortcutHelp.showModal(); };
+for (const trigger of document.querySelectorAll('[data-product-dialog]')) {
+  trigger.addEventListener('click', () => {
+    const dialog = $(trigger.dataset.productDialog);
+    if (!dialog.open) {
+      if (dialog.id === 'productHelp') showHelpTab(0);
+      dialog.showModal();
+      dialog.scrollTop = 0;
+    }
+  });
+}
+const helpTabs = [...$('productHelp').querySelectorAll('[role=tab]')];
+const helpShortcuts = shortcutHelp.querySelector('table').cloneNode(true);
+helpShortcuts.querySelector('[id]').removeAttribute('id');
+$('helpShortcutTable').append(helpShortcuts);
+function showHelpTab(index, focus = false) {
+  helpTabs.forEach((tab, i) => {
+    const active = index === i;
+    tab.setAttribute('aria-selected', active);
+    tab.tabIndex = active ? 0 : -1;
+    $(tab.getAttribute('aria-controls')).hidden = !active;
+  });
+  $('helpContent').scrollTop = 0;
+  if (focus) helpTabs[index].focus();
+}
+helpTabs.forEach((tab, index) => {
+  tab.addEventListener('click', () => showHelpTab(index));
+  tab.addEventListener('keydown', event => {
+    const next = { ArrowLeft: (index + 3) % 4, ArrowRight: (index + 1) % 4, Home: 0, End: 3 }[event.key];
+    if (next === undefined) return;
+    event.preventDefault();
+    showHelpTab(next, true);
+  });
+});
+shortcutHelp.addEventListener('close', () => {
+  $('shortcuts').focus();
+  startQueuedSessionEnd();
+});
+shortcutUIOpen = () => projectFlow || shortcutHelp.open || $('nameDialog').open || $('unsavedDialog').open || $('clearConfirm').open || $('sessionConfirm').open || $('movePositionDialog').open || $('exportDialog').open || document.querySelector('.product-dialog[open]') || !clipMenu.hidden;
+function focusSelectedClip() {
+  track.querySelector('.clip.sel')?.focus({ preventScroll: true });
+}
+const toolMenus = [...document.querySelectorAll('.tool-menu')];
+function positionToolMenu(menu) {
+  const panel = menu.querySelector('.tool-pop'), anchor = menu.querySelector('summary').getBoundingClientRect();
+  panel.style.top = '0px';
+  panel.style.maxHeight = 'calc(100vh - 12px)';
+  const height = panel.offsetHeight;
+  const below = innerHeight - anchor.bottom - 6;
+  const above = anchor.top - 6;
+  const openUp = below < height && above > below;
+  panel.style.maxHeight = Math.max(48, openUp ? above : below) + 'px';
+  panel.style.top = (openUp ? Math.max(6, anchor.top - panel.offsetHeight) : anchor.bottom + 2) + 'px';
+  panel.style.left = clamp(anchor.left, 6, Math.max(6, innerWidth - panel.offsetWidth - 6)) + 'px';
+}
+for (const menu of toolMenus) {
+  menu.querySelector('summary').addEventListener('click', () => {
+    if (!menu.open) for (const other of toolMenus) if (other !== menu) other.open = false;
+  });
+  menu.addEventListener('toggle', () => { if (menu.open) positionToolMenu(menu); });
+  menu.addEventListener('keydown', event => {
+    if (event.key !== 'Escape' || !menu.open) return;
+    menu.open = false;
+    menu.querySelector('summary').focus();
+    event.preventDefault();
+    event.stopPropagation();
+  });
+  menu.addEventListener('click', event => {
+    const action = event.target.closest('button');
+    if (action && !action.disabled) menu.open = false;
+  });
+}
+document.addEventListener('pointerdown', event => {
+  for (const menu of toolMenus) if (menu.open && !menu.contains(event.target)) menu.open = false;
+});
+window.addEventListener('resize', () => toolMenus.filter(menu => menu.open).forEach(positionToolMenu));
+window.addEventListener('scroll', () => toolMenus.filter(menu => menu.open).forEach(positionToolMenu), { passive: true });
+async function moveToEnteredPosition(clip) {
+  $('alignmentInput').value = clock(cursor, 3);
+  const originalRevision = revision;
+  if (await choose($('movePositionDialog')) !== 'confirm' || originalRevision !== revision) return;
+  const target = parsePosition($('alignmentInput').value), plan = planInsertedMove(clip, target);
+  if (!plan) return status(() => t("editor.351"));
+  commitPositions(plan.next, plan.tail, [clip], clip, plan.position, "editor.323");
+}
+function closeClipMenu(restoreFocus = false) {
+  if (clipMenu.hidden) return;
+  clipMenu.hidden = true;
+  if (restoreFocus) focusSelectedClip();
+}
+function focusField(index) {
+  $('inspectorPanel').open = true;
+  const input = $('inspector').querySelectorAll('input')[index];
+  input?.focus();
+  input?.select();
+}
+track.addEventListener('contextmenu', event => {
+  const tile = event.target.closest('.clip');
+  if (busy || projectFlow || trim || clipDrag) return;
+  event.preventDefault();
+  const target = event.clientX ? clamp(rawTimelineFrame(event.clientX), 0, total()) : cursor;
+  const bounds = (tile || track).getBoundingClientRect();
+  if (tile) {
+    const clicked = clips[Number(tile.dataset.index)];
+    if (!selection().includes(clicked)) setSelection([clicked]);
+    render();
+  }
+  const clip = clips[selected], multi = selection().length > 1;
+  const entry = (icon, name, id, keys = '') => [icon, name, keys, () => $(id).click(), $(id).disabled];
+  const edits = [
+    entry('⧉', () => multi ? t("editor.352") : t("editor.209"), 'duplicate', 'Ctrl + D'),
+    entry('×', () => multi ? t("editor.353") : t("term.44"), 'remove', 'Delete'),
+    entry('×', () => multi ? t("editor.354") : t("term.45"), 'ripple', 'Shift + Delete'),
+    entry('↦', () => multi ? t("editor.355") : t("term.129"), 'alignEnd')
+  ];
+  const entries = !tile ? [
+    ['＋', () => t("editor.356"), '', () => askForRecording(target)],
+    ['◷', () => t("editor.357") + $('seconds').value + t("editor.358"), '', () => addSilence($('seconds').valueAsNumber, target)]
+  ] : multi ? [
+    ...edits,
+    ['◖', () => t("editor.359"), '', () => focusField(0), !selection().some(item => item.source)],
+    ['◖', () => t("editor.360"), '', () => focusField(1), !selection().some(item => item.source)],
+    entry('◖', () => $('normalizeSelected').textContent, 'normalizeSelected')
+  ] : [
+    ...(clip.source ? [
+      entry('▷', () => t("editor.361"), 'single'),
+      ['✂', () => t("editor.362"), 'Ctrl + B', () => split(selected, true), !canSplit(selected, true)],
+      ['↔', () => t("editor.363"), '', () => moveToEnteredPosition(clip)],
+      ['◖', () => t("editor.48"), '', () => focusField(3)],
+      entry('◖', () => $('normalizeSelected').textContent, 'normalizeSelected')
+    ] : [
+      ['◷', () => t("editor.155"), '', () => focusField(1)]
+    ]),
+    ['✎', () => t("term.109"), '', () => focusField(0)],
+    ['↔', () => t("editor.364"), '', () => focusField(clip.source ? 4 : 2)],
+    entry('↑', () => t("term.41"), 'left'),
+    entry('↓', () => t("term.42"), 'right'),
+    ...edits
+  ];
+  clipMenu.replaceChildren();
+  for (const [icon, label, keys, action, disabled] of entries) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.setAttribute('role', 'menuitem');
+    button.tabIndex = -1;
+    button.disabled = Boolean(disabled);
+    if (keys === 'Ctrl + B') button.dataset.split = '';
+    if (keys === 'Delete') clipMenu.append(document.createElement('hr'));
+    if (keys.endsWith('Delete')) button.className = 'danger';
+    const glyph = document.createElement('span');
+    L.bind(glyph, "textContent", () => icon);
+    glyph.setAttribute('aria-hidden', 'true');
+    const hint = document.createElement('span');
+    L.bind(hint, "textContent", () => keys);
+    const labelText = document.createTextNode('');
+    L.bind(labelText, 'data', label);
+    button.append(glyph, labelText, hint);
+    button.onclick = () => {
+      closeClipMenu();
+      focusSelectedClip();
+      action();
+      if (document.activeElement === document.body) focusSelectedClip();
+    };
+    clipMenu.append(button);
+  }
+  clipMenu.hidden = false;
+  const x = event.clientX || bounds.left + 4;
+  const y = event.clientY || bounds.top + 4;
+  clipMenu.style.left = clamp(x, 6, Math.max(6, innerWidth - clipMenu.offsetWidth - 6)) + 'px';
+  clipMenu.style.top = clamp(y, 6, Math.max(6, innerHeight - clipMenu.offsetHeight - 6)) + 'px';
+  clipMenu.querySelector('button:not(:disabled)')?.focus({ preventScroll: true });
+});
+clipMenu.addEventListener('keydown', event => {
+  const items = Array.from(clipMenu.querySelectorAll('button:not(:disabled)'));
+  const index = items.indexOf(document.activeElement);
+  const key = event.key;
+  if (key === 'Escape' || key === 'Tab') {
+    closeClipMenu(true);
+    event.preventDefault();
+    event.stopPropagation();
+  } else if (['ArrowDown', 'ArrowUp', 'Home', 'End'].includes(key)) {
+    event.preventDefault();
+    if (items.length) items[key === 'Home' ? 0 : key === 'End' ? items.length - 1 :
+      (index + (key === 'ArrowDown' ? 1 : -1) + items.length) % items.length].focus();
+  }
+});
+document.addEventListener('pointerdown', event => {
+  if (!clipMenu.contains(event.target)) closeClipMenu();
+});
+let viewFrame;
+function scheduleTimelineView() {
+  closeClipMenu();
+  if (viewFrame) return;
+  viewFrame = requestAnimationFrame(() => {
+    viewFrame = undefined;
+    renderVisibleTimeline();
+  });
+}
+window.addEventListener('resize', scheduleTimelineView);
+$('scroll').addEventListener('scroll', scheduleTimelineView);
+
+syncZoom();
+render();
+
+// Preview URLs belong to the player. Download URLs can outlive the current project.
+const downloadResources = new Map();
+function releaseDownload(url) {
+  const entry = downloadResources.get(url);
+  if (!entry) return;
+  downloadResources.delete(url);
+  clearTimeout(entry.timer);
+  URL.revokeObjectURL(url);
+}
+function expireDownloads() {
+  const now = Date.now();
+  for (const [url, entry] of downloadResources) if (entry.expiry <= now) releaseDownload(url);
+}
+function checkDownloadCapacity(bytes) {
+  expireDownloads();
+  const previous = [...downloadResources.values()].reduce((sum, entry) => sum + entry.bytes, 0);
+  if (downloadResources.size >= CAPACITY.downloadCount || previous + bytes > CAPACITY.downloadBytes) {
+    throw L.error(() => t("editor.365"));
+  }
+}
+function download(blob, name, kind) {
+  checkDownloadCapacity(blob.size);
+  const url = URL.createObjectURL(blob);
+  const entry = { kind, bytes: blob.size, expiry: Date.now() + CAPACITY.downloadLifetime,
+    timer: setTimeout(() => releaseDownload(url), CAPACITY.downloadLifetime) };
+  downloadResources.set(url, entry);
+  try {
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = name;
+    link.click();
+  } catch (error) {
+    releaseDownload(url);
+    throw error;
+  }
+}
+window.addEventListener('pageshow', expireDownloads);
+
+
+L.deferWhile(() => Boolean(clipDrag || trim || marquee || playheadDrag));
+L.setup();
+</script></html>
