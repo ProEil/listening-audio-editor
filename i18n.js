@@ -4,7 +4,7 @@
   "library.heading": ["第三方 MP3 編碼器","Third-party MP3 encoder"],
   "library.short": ["使用修改版 @breezystack/lamejs 1.2.7。上游套件聲明採用 GNU LGPL v3.0。","Uses a modified build of @breezystack/lamejs 1.2.7. The upstream package declares GNU LGPL v3.0."],
   "library.lineage": ["程式庫源自 LAME，經 Ken Händel 的 jump3r Java 移植及 Alex Zhukov 的 lamejs JavaScript 移植。","The library is derived from LAME through Ken Händel’s jump3r Java port and Alex Zhukov’s lamejs JavaScript port."],
-  "library.fft": ["ProEil 候選修改於 2026 年 11 月 30 日替換 FFT 頻譜分析模組。","The ProEil candidate modification of 30 November 2026 replaces the FFT spectral analysis module."],
+  "library.fft": ["ProEil 於 2026 年 11 月 30 日替換 FFT 頻譜分析模組。","The ProEil modification of 30 November 2026 replaces the FFT spectral analysis module."],
   "library.copyright": ["原始碼保留的部分版權聲明","Selected copyright notices retained in the source"],
   "library.terms": ["上游個別檔案保留各自的 Library GPL 或 LGPL 通知。適用的歷史移植權利仍待覆核。","Individual upstream files retain their Library GPL or LGPL notices. Rights in the historical ports remain under review."],
   "library.notices": ["第三方版權及授權聲明","Third-party copyright and licence notices"],
@@ -670,8 +670,8 @@
     "Original copyright notices"
   ],
   "term.166": [
-    "發佈候選版",
-    "Release candidate"
+    "正式版",
+    "Official release"
   ],
   "term.167": [
     "使用說明",
@@ -734,8 +734,8 @@
     "Untitled Project | Listening Audio Editor V4.0"
   ],
   "editor.2": [
-    "Listening Audio Editor · V4.0 發佈候選版",
-    "V4.0 Release Candidate · By ProEil"
+    "Listening Audio Editor · V4.0 正式版",
+    "V4.0 · By ProEil"
   ],
   "editor.3": [
     "亦可將音訊檔案拖曳到這裏（MP3、WAV、M4A 等）",
@@ -1062,8 +1062,8 @@
     "Arrange, edit and export listening exercises, teaching recordings and assessment audio."
   ],
   "editor.84": [
-    "ProEil 自家材料按教育使用授權免費供非商業教育用途。正式發佈待確認。",
-    "ProEil’s materials are free for non-commercial educational use under the Educational Use Licence. Public release is pending."
+    "ProEil 自家材料按教育使用授權免費供非商業教育用途。",
+    "ProEil’s materials are free for non-commercial educational use under the Educational Use Licence."
   ],
   "editor.85": [
     "私隱及安全指引",
@@ -1186,8 +1186,8 @@
     "Keys"
   ],
   "editor.115": [
-    "聆聽錄音製作助手 V4.0 發佈候選版",
-    "Listening Audio Editor V4.0 Release Candidate"
+    "聆聽錄音製作助手 V4.0 正式版",
+    "Listening Audio Editor V4.0"
   ],
   "editor.116": [
     "瀏覽器未能配置足夠的記憶體。請關閉其他分頁、縮小檔案或分段重試。",

@@ -1,14 +1,14 @@
 # 建置、替換及重組 · Build, replacement and relinking
 
-V4.0 發佈候選版 · V4.0 Release Candidate
+V4.0 正式版 · V4.0
 
 ## 繁體中文（香港）
 
 ### 1. 取得同版本材料
 
-請在自己管理的副本中操作。待公開分發獲批准後，計劃在 GitHub Pages 的同一版本路徑直接提供下表所列材料、[正式編碼器及鎖定雜湊](./README.md)、[對應原始碼](./lamejs-1.2.7-proeil-fft-source.tar.gz)、[第三方通知](../THIRD-PARTY-NOTICES.md)、[GNU LGPL v3.0](./LGPL-3.0.txt)、[GNU GPL v3.0](./GPL-3.0.txt)及[上游通知](./UPSTREAM-LICENSE.txt)。表內連結可按同版相對路徑逐一下載，原始碼及必要重組材料擬提供等效、無登入及無額外收費的取用方式。各版本的原始碼和重組材料應按適用條款維持可取得。正式網站的實際服務及交付方式留待驗收。
+請在自己管理的副本中操作。GitHub Pages 在 V4.0 的同一站點路徑提供下表所列材料、[正式編碼器及鎖定雜湊](./README.md)、[對應原始碼](./lamejs-1.2.7-proeil-fft-source.tar.gz)、[第三方通知](../THIRD-PARTY-NOTICES.md)、[GNU LGPL v3.0](./LGPL-3.0.txt)、[GNU GPL v3.0](./GPL-3.0.txt)及[上游通知](./UPSTREAM-LICENSE.txt)。表內連結可按同版相對路徑逐一下載，可透過這些公開連結取得原始碼及必要重組材料，毋須登入或額外付費。各版本的原始碼和重組材料應按適用條款維持可取得。正式網站的人工功能驗收已完成，仍待以公開材料獨立驗證重建及重組。
 
-保留表中路徑結構。可讀的應用程式碼位於 `index.html` 及 `i18n.js`。兩份指南及各自的圖像屬選用說明資源，如要保留說明功能，須一併保存各指南所引用的圖像路徑。另保留本頁連結所列的授權、通知、來源及指引，方便核對。計劃提供網上產品，沒有公眾產品 ZIP；可直接取得重組所需檔案。
+保留表中路徑結構。可讀的應用程式碼位於 `index.html` 及 `i18n.js`。兩份指南及各自的圖像屬選用說明資源，如要保留說明功能，須一併保存各指南所引用的圖像路徑。另保留本頁連結所列的授權、通知、來源及指引，方便核對。產品以網上版提供，沒有公眾產品 ZIP；可直接取得重組所需檔案。
 
 ### 2. 建置及核對
 
@@ -24,15 +24,15 @@ C2.3 使用固定依賴及 `build-isolated.mjs` 重建，不須執行歷史 FFT 
 
 ### 4. 適用權利
 
-採用 LGPLv3 §4(d)(0) 配合 GPLv3 §6(d) 作為擬議交付路線。[ProEil 教育使用授權](../LICENSE.md)第 7 條保留適用的第三方權利，包括修改、替換、重組及使用修改版，以及為相關修改而進行必要逆向工程和除錯。適用授權要求的範圍內，可取得及修改必要應用程式材料。第三方元件適用各自的授權與通知。歷史移植分發權利和最終交付範圍仍待覆核，現階段沒有公開分發批准。
+採用 LGPLv3 §4(d)(0) 配合 GPLv3 §6(d) 作為擬議交付路線。[ProEil 教育使用授權](../LICENSE.md)第 7 條保留適用的第三方權利，包括修改、替換、重組及使用修改版，以及為相關修改而進行必要逆向工程和除錯。適用授權要求的範圍內，可取得及修改必要應用程式材料。第三方元件適用各自的授權與通知。歷史移植分發權利和最終交付範圍仍待覆核。
 
 ## English (UK)
 
 ### 1. Obtain materials for the same version
 
-Work in a copy you control. Once public distribution is approved, the plan is to provide the files below at the same versioned GitHub Pages path, together with the [encoder and locked hashes](./README.md), [corresponding source](./lamejs-1.2.7-proeil-fft-source.tar.gz), [third-party notices](../THIRD-PARTY-NOTICES.md), [GNU LGPL v3.0](./LGPL-3.0.txt), [GNU GPL v3.0](./GPL-3.0.txt) and [upstream notice](./UPSTREAM-LICENSE.txt). The links use relative paths to files for that version. The plan is to offer equivalent access to the source and required relinking materials without a sign-in or extra charge and to keep materials for each version available as required by the applicable terms. Delivery on the live site remains to be verified.
+Work in a copy you control. The GitHub Pages site provides the files below alongside the V4.0 editor, together with the [encoder and locked hashes](./README.md), [corresponding source](./lamejs-1.2.7-proeil-fft-source.tar.gz), [third-party notices](../THIRD-PARTY-NOTICES.md), [GNU LGPL v3.0](./LGPL-3.0.txt), [GNU GPL v3.0](./GPL-3.0.txt) and [upstream notice](./UPSTREAM-LICENSE.txt). The links use relative paths to files for that version. The public links provide access to the source and required relinking materials without a sign-in or extra charge. Materials for each version should remain available as required by the applicable terms. Manual functional acceptance of the live site is complete. An independent rebuild and relinking check using the public files is still pending.
 
-Keep the directory structure shown below. The readable application code is in `index.html` and `i18n.js`. The two guides and their images are optional help resources. To keep the help pages working, preserve the image paths referenced by each guide. Keep the licences, notices, source and instructions linked here for reference. The product is planned as a web app. The required relinking files can be obtained directly without a public product ZIP.
+Keep the directory structure shown below. The readable application code is in `index.html` and `i18n.js`. The two guides and their images are optional help resources. To keep the help pages working, preserve the image paths referenced by each guide. Keep the licences, notices, source and instructions linked here for reference. The product is available as a web app. The required relinking files can be obtained directly without a public product ZIP.
 
 ### 2. Build and verify
 
@@ -48,7 +48,7 @@ C2.3 rebuilt using the pinned dependencies and `build-isolated.mjs`. The build r
 
 ### 4. Applicable rights
 
-The proposed delivery route is LGPLv3 §4(d)(0) with GPLv3 §6(d). Section 7 of the [ProEil Educational Use License](../LICENSE.md) preserves the applicable third-party rights, including modifying, replacing, relinking and using a modified version, and reverse engineering as needed to debug the relevant changes. Users may obtain and modify the necessary application materials to the extent required by the applicable licences. Third-party components remain subject to their own licences and notices. Distribution rights for historical ports and the final scope of delivery remain under review. Public distribution has yet to be approved.
+The proposed delivery route is LGPLv3 §4(d)(0) with GPLv3 §6(d). Section 7 of the [ProEil Educational Use License](../LICENSE.md) preserves the applicable third-party rights, including modifying, replacing, relinking and using a modified version, and reverse engineering as needed to debug the relevant changes. Users may obtain and modify the necessary application materials to the extent required by the applicable licences. Third-party components remain subject to their own licences and notices. Distribution rights for historical ports and the final scope of delivery remain under review.
 
 ## 應用程式檔案 · Application files
 
